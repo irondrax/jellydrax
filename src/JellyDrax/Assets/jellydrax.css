@@ -2418,3 +2418,235 @@ html.jdx-reduce-motion body::before { animation: none !important; }
   #jdx-settings .jdx-brand, #jdx-settings nav .jdx-spacer, #jdx-settings nav .jdx-ver { display: none; }
   #jdx-settings .jdx-row { flex-direction: column; align-items: flex-start; }
 }
+
+/* =====================================================================
+   Themes mit eigener Optik: The Witcher 3, Warframe, Matrix, TARDIS (11. Doktor)
+   Eigene Umsetzung mit Farben, Linien und Formen – ohne Logos oder Grafiken der Vorlagen.
+   ===================================================================== */
+
+/* gemeinsame Bausteine: Eck-Verzierung auf Postern (Witcher, Warframe) */
+html.jdx:is(.jdx-fx-witcher, .jdx-fx-warframe) .card .cardScalable::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 3;
+  pointer-events: none;
+  --c: var(--jdx-corner, rgba(var(--jdx-accent-rgb), 0.85));
+  --l: 14px;
+  --t: 1.5px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--t) var(--l) no-repeat;
+  opacity: 0.55;
+  transition: opacity 0.25s ease, inset 0.25s ease;
+}
+html.jdx:is(.jdx-fx-witcher, .jdx-fx-warframe) .card:hover .cardScalable::before { opacity: 1; inset: 6px; }
+
+/* ------------------------------------------------------------ The Witcher 3 */
+/* Dunkles Leder, Gold und Blutrot, Serifenschrift, Ornament-Linien neben den Rubriken */
+html.jdx.jdx-fx-witcher { --jdx-corner: rgba(214, 178, 104, 0.9); }
+html.jdx.jdx-fx-witcher .sectionTitle,
+html.jdx.jdx-fx-witcher .jdx-title-text {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: #f1e2bd;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+html.jdx.jdx-fx-witcher .sectionTitle-cards,
+html.jdx.jdx-fx-witcher .jdx-genre-section .sectionTitle { display: inline-flex; align-items: center; gap: 0.55em; }
+html.jdx.jdx-fx-witcher .sectionTitle-cards::before,
+html.jdx.jdx-fx-witcher .jdx-genre-section .sectionTitle::before {
+  content: "";
+  width: 0.42em;
+  height: 0.42em;
+  flex: 0 0 auto;
+  border: 1.5px solid var(--jdx-accent);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(158, 43, 37, 0.9);
+}
+html.jdx.jdx-fx-witcher .sectionTitle-cards::after,
+html.jdx.jdx-fx-witcher .jdx-genre-section .sectionTitle::after {
+  content: "";
+  width: 7em;
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, rgba(var(--jdx-accent-rgb), 0.75), transparent);
+}
+html.jdx.jdx-fx-witcher .card .cardScalable {
+  border: 1px solid rgba(var(--jdx-accent-rgb), 0.32) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 14px 30px -14px #000 !important;
+}
+html.jdx.jdx-fx-witcher .card:hover .cardScalable { border-color: rgba(var(--jdx-accent-rgb), 0.85) !important; }
+/* Buttons: dunkles Leder mit Goldrand statt Farbverlauf */
+html.jdx.jdx-fx-witcher .jdx-btn-primary,
+html.jdx.jdx-fx-witcher .mainAnimatedPage:not(#videoOsdPage) .button-submit,
+html.jdx.jdx-fx-witcher #jdx-settings .jdx-b.primary {
+  background: linear-gradient(180deg, #3b2c18, #1e160d) !important;
+  color: #f3d99a !important;
+  border: 1px solid rgba(var(--jdx-accent-rgb), 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 160, 0.25), 0 6px 18px -8px #000 !important;
+  text-shadow: 0 1px 2px #000;
+}
+html.jdx.jdx-fx-witcher .jdx-btn-primary:hover { background: linear-gradient(180deg, #5a4120, #2a1e10) !important; color: #fff2cc !important; }
+html.jdx.jdx-fx-witcher .jdx-btn:not(.jdx-btn-primary) { background: rgba(20, 16, 12, 0.72); border: 1px solid rgba(var(--jdx-accent-rgb), 0.35); }
+html.jdx.jdx-fx-witcher .homeLibraryButton {
+  background: linear-gradient(180deg, #2a2219, #17130e) !important;
+  border: 1px solid rgba(var(--jdx-accent-rgb), 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 160, 0.1);
+}
+html.jdx.jdx-fx-witcher .homeLibraryButton:hover { border-color: var(--jdx-accent) !important; }
+html.jdx.jdx-fx-witcher .jdx-ind-bar i,
+html.jdx.jdx-fx-witcher .jdx-ind-line i { background: linear-gradient(90deg, #8a6a2c, var(--jdx-accent)); }
+html.jdx.jdx-fx-witcher.jdx-player .videoOsdBottom .buttons .btnPause { background: linear-gradient(180deg, #3b2c18, #1e160d) !important; color: #f3d99a !important; box-shadow: inset 0 0 0 1px var(--jdx-accent) !important; }
+
+/* ------------------------------------------------------------------ Warframe */
+/* Dunkles Glas, Orokin-Gold und Energie-Blau, dünne Linien, gesperrte Großbuchstaben */
+html.jdx.jdx-fx-warframe { --jdx-corner: rgba(111, 208, 255, 0.85); }
+html.jdx.jdx-fx-warframe .sectionTitle,
+html.jdx.jdx-fx-warframe .jdx-title-text {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 300;
+}
+html.jdx.jdx-fx-warframe .sectionTitle { font-size: 1.2em; color: #f2f6fb; }
+html.jdx.jdx-fx-warframe .sectionTitle-cards,
+html.jdx.jdx-fx-warframe .jdx-genre-section .sectionTitle { display: inline-flex; align-items: center; gap: 0.7em; }
+html.jdx.jdx-fx-warframe .sectionTitle-cards::before,
+html.jdx.jdx-fx-warframe .jdx-genre-section .sectionTitle::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  flex: 0 0 auto;
+  background: var(--jdx-accent);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(var(--jdx-accent-rgb), 0.7);
+}
+html.jdx.jdx-fx-warframe .sectionTitle-cards::after,
+html.jdx.jdx-fx-warframe .jdx-genre-section .sectionTitle::after {
+  content: "";
+  width: 9em;
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, rgba(var(--jdx-accent2-rgb), 0.8), transparent);
+}
+html.jdx.jdx-fx-warframe .card .cardScalable {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.9) !important;
+}
+html.jdx.jdx-fx-warframe .card:hover .cardScalable {
+  border-color: rgba(var(--jdx-accent2-rgb), 0.7) !important;
+  box-shadow: 0 0 22px -6px rgba(var(--jdx-accent2-rgb), 0.55), 0 12px 30px -16px #000 !important;
+}
+html.jdx.jdx-fx-warframe .jdx-btn,
+html.jdx.jdx-fx-warframe .homeLibraryButton { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500; }
+html.jdx.jdx-fx-warframe .jdx-btn-primary,
+html.jdx.jdx-fx-warframe .mainAnimatedPage:not(#videoOsdPage) .button-submit,
+html.jdx.jdx-fx-warframe #jdx-settings .jdx-b.primary {
+  background: rgba(216, 184, 113, 0.1) !important;
+  color: #f1dca4 !important;
+  border: 1px solid rgba(var(--jdx-accent-rgb), 0.9) !important;
+  box-shadow: inset 0 0 14px rgba(var(--jdx-accent-rgb), 0.18) !important;
+}
+html.jdx.jdx-fx-warframe .jdx-btn-primary:hover { background: var(--jdx-accent) !important; color: #0a0d12 !important; }
+html.jdx.jdx-fx-warframe .jdx-btn:not(.jdx-btn-primary) { background: rgba(8, 14, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.16); }
+html.jdx.jdx-fx-warframe .homeLibraryButton { border: 1px solid rgba(255, 255, 255, 0.1) !important; }
+html.jdx.jdx-fx-warframe .homeLibraryButton:hover { border-color: rgba(var(--jdx-accent2-rgb), 0.7) !important; }
+
+/* -------------------------------------------------------------------- Matrix */
+/* Schwarz-Grün, Terminal-Schrift, leuchtende Schrift, Zeichenregen im Hintergrund */
+#jdx-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.backgroundContainer-transparent #jdx-rain { display: none; }
+html.jdx.jdx-fx-matrix .sectionTitle,
+html.jdx.jdx-fx-matrix .jdx-title-text {
+  color: #b8ffc5;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.55);
+}
+html.jdx.jdx-fx-matrix .sectionTitle-cards::before,
+html.jdx.jdx-fx-matrix .jdx-genre-section .sectionTitle::before { content: "> "; color: var(--jdx-accent); }
+html.jdx.jdx-fx-matrix .sectionTitle-cards::after,
+html.jdx.jdx-fx-matrix .jdx-genre-section .sectionTitle::after {
+  content: "_";
+  margin-left: 0.15em;
+  color: var(--jdx-accent);
+  animation: jdx-blink 1.1s steps(1, end) infinite;
+}
+@keyframes jdx-blink { 50% { opacity: 0; } }
+html.jdx.jdx-fx-matrix .card .cardScalable {
+  border: 1px solid rgba(0, 255, 65, 0.28) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8) !important;
+}
+html.jdx.jdx-fx-matrix .card:hover .cardScalable { border-color: var(--jdx-accent) !important; box-shadow: 0 0 18px -4px rgba(0, 255, 65, 0.6) !important; }
+html.jdx.jdx-fx-matrix .jdx-btn-primary,
+html.jdx.jdx-fx-matrix .mainAnimatedPage:not(#videoOsdPage) .button-submit,
+html.jdx.jdx-fx-matrix #jdx-settings .jdx-b.primary {
+  background: rgba(0, 20, 6, 0.85) !important;
+  color: var(--jdx-accent) !important;
+  border: 1px solid var(--jdx-accent) !important;
+  box-shadow: 0 0 14px -4px rgba(0, 255, 65, 0.7), inset 0 0 10px rgba(0, 255, 65, 0.15) !important;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.7);
+}
+html.jdx.jdx-fx-matrix .jdx-btn-primary:hover { background: var(--jdx-accent) !important; color: #001a05 !important; text-shadow: none; }
+html.jdx.jdx-fx-matrix .jdx-btn:not(.jdx-btn-primary) { background: rgba(0, 12, 3, 0.75); border: 1px solid rgba(0, 255, 65, 0.3); color: #b8ffc5; }
+html.jdx.jdx-fx-matrix .homeLibraryButton { background: rgba(0, 14, 4, 0.82) !important; border: 1px solid rgba(0, 255, 65, 0.3) !important; color: #b8ffc5 !important; }
+html.jdx.jdx-fx-matrix .homeLibraryButton:hover { border-color: var(--jdx-accent) !important; box-shadow: 0 0 14px -4px rgba(0, 255, 65, 0.6); }
+html.jdx.jdx-fx-matrix.jdx-player .videoOsdBottom .buttons .btnPause { background: rgba(0, 20, 6, 0.85) !important; color: var(--jdx-accent) !important; box-shadow: inset 0 0 0 1px var(--jdx-accent) !important; }
+
+/* --------------------------------------------------------- TARDIS (11. Doktor) */
+/* Tiefes TARDIS-Blau, Kupfer-Licht der Konsole, Zeitrotor-Türkis, Rubriken als Leuchtschild */
+html.jdx.jdx-fx-tardis .sectionTitle-cards,
+html.jdx.jdx-fx-tardis .jdx-genre-section .sectionTitle {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.22em 0.85em;
+  background: #06080c;
+  color: #fbfdff;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: 1.1em;
+  border: 3px solid #0b3a6b;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 22px -6px rgba(180, 220, 255, 0.45);
+  text-shadow: 0 0 6px rgba(220, 240, 255, 0.55);
+}
+html.jdx.jdx-fx-tardis .jdx-title-text { text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 0 18px rgba(95, 212, 255, 0.35), 0 2px 10px #000; }
+/* Poster als Tür-Kassetten: blauer Rahmen mit heller Kante */
+html.jdx.jdx-fx-tardis .card .cardScalable {
+  border: 0 !important;
+  box-shadow: 0 0 0 3px #0b3a6b, 0 0 0 4px rgba(255, 255, 255, 0.1), 0 16px 30px -16px #000 !important;
+}
+html.jdx.jdx-fx-tardis .card:hover .cardScalable { box-shadow: 0 0 0 3px #1a5a9c, 0 0 0 4px rgba(255, 255, 255, 0.3), 0 0 26px -4px rgba(95, 212, 255, 0.55) !important; }
+html.jdx.jdx-fx-tardis .jdx-btn-primary,
+html.jdx.jdx-fx-tardis .mainAnimatedPage:not(#videoOsdPage) .button-submit,
+html.jdx.jdx-fx-tardis #jdx-settings .jdx-b.primary {
+  background: linear-gradient(180deg, #13508f, #0a3361) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 22px -10px rgba(242, 177, 84, 0.75) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+html.jdx.jdx-fx-tardis .jdx-btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 24px -4px rgba(242, 177, 84, 0.9) !important; }
+html.jdx.jdx-fx-tardis .homeLibraryButton {
+  background: linear-gradient(180deg, #0d3a6a, #082a4f) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+html.jdx.jdx-fx-tardis .homeLibraryButton:hover { box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.22), 0 0 20px -4px rgba(242, 177, 84, 0.7); }
+html.jdx.jdx-fx-tardis.jdx-islands { --jdx-isl-bg: rgba(8, 42, 79, 0.72); }
+html.jdx.jdx-fx-tardis.jdx-player .videoOsdBottom .buttons .btnPause { background: linear-gradient(180deg, #13508f, #0a3361) !important; color: #fff !important; }
