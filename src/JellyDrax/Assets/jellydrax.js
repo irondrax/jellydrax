@@ -29,17 +29,19 @@
     glassobsidian: { name: 'Glass Obsidian', glass: true, darkGlass: true, bg: '#01050a', surface: '#07111b', surface2: '#0e1c2a', text: '#eaf3fb', muted: '#8fa4b6', accent: '#38bdf8', accent2: '#6366f1' },
     cyberpunk: { name: 'Cyberpunk 2077', cyber: true, preset: { font: 'bahnschrift', radius: 0, bgStyle: 'solid', texture: 'scan', textureStrength: 45, hover: 'glitch' },
       bg: '#06060a', surface: '#101014', surface2: '#1a1a20', text: '#f6f3e4', muted: '#a8a48c', accent: '#fcee09', accent2: '#00f0ff' },
-    witcher: { name: 'The Witcher 3', fx: 'witcher', preset: { font: 'serif', radius: 4, bgStyle: 'theme', texture: 'canvas', textureStrength: 40, hover: 'elegant' },
-      bgImage: 'radial-gradient(1200px 700px at 12% -12%, rgba(201,164,90,0.16), transparent 60%), radial-gradient(900px 700px at 100% 115%, rgba(150,40,34,0.14), transparent 60%), radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0,0,0,0.6) 100%)',
-      bg: '#0f0d0b', surface: '#1b1712', surface2: '#28211a', text: '#ede3cc', muted: '#a99c80', accent: '#c9a45a', accent2: '#9e2b25' },
-    warframe: { name: 'Warframe', fx: 'warframe', glass: true, darkGlass: true, preset: { font: 'segoe', radius: 2, bgStyle: 'theme', texture: 'grid', textureStrength: 22, hover: 'lift' },
-      bgImage: 'radial-gradient(1000px 640px at 82% -12%, rgba(111,208,255,0.17), transparent 60%), radial-gradient(900px 640px at -5% 105%, rgba(216,184,113,0.11), transparent 60%), linear-gradient(180deg, #08101b 0%, #04070c 70%)',
-      bg: '#05080d', surface: '#0c131d', surface2: '#152132', text: '#e8eef6', muted: '#8c9cb2', accent: '#d8b871', accent2: '#6fd0ff' },
+    witcher: { name: 'The Witcher 3', fx: 'witcher', preset: { font: 'serif', radius: 0, bgStyle: 'theme', texture: 'film', textureStrength: 55, hover: 'elegant', navPills: true, headerIslands: true },
+      bgImage: 'radial-gradient(1400px 760px at 18% -6%, rgba(130,120,108,0.20), transparent 62%), radial-gradient(1000px 640px at 92% 28%, rgba(96,90,84,0.16), transparent 66%), radial-gradient(1300px 520px at 50% 112%, rgba(176,52,40,0.24), transparent 62%), radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(0,0,0,0.72) 100%)',
+      bg: '#0b0a09', surface: '#161412', surface2: '#221e1a', text: '#ece6d7', muted: '#9d9587', accent: '#b8382c', accent2: '#cdbf9f' },
+    warframe: { name: 'Warframe', fx: 'warframe', glass: true, darkGlass: true, preset: { font: 'segoe', radius: 0, bgStyle: 'theme', texture: 'grid', textureStrength: 18, hover: 'lift', navPills: true, headerIslands: true },
+      bgImage: 'radial-gradient(1100px 660px at 72% -12%, rgba(71,201,245,0.22), transparent 60%), radial-gradient(760px 520px at -4% 62%, rgba(71,201,245,0.09), transparent 70%), radial-gradient(900px 520px at 102% 112%, rgba(227,192,122,0.11), transparent 60%), linear-gradient(180deg, #061019 0%, #020406 75%)',
+      bg: '#03070b', surface: '#0a141d', surface2: '#11212e', text: '#e2f4fb', muted: '#80a5b6', accent: '#47c9f5', accent2: '#e3c07a' },
     matrix: { name: 'Matrix', fx: 'matrix', preset: { font: 'mono', radius: 0, bgStyle: 'solid', texture: 'scan', textureStrength: 30, hover: 'elegant' },
       bg: '#000400', surface: '#021006', surface2: '#05200c', text: '#c9ffd2', muted: '#5fae6c', accent: '#00ff41', accent2: '#00a82b' },
-    tardis: { name: 'TARDIS (11. Doktor)', fx: 'tardis', preset: { font: 'condensed', radius: 3, bgStyle: 'theme', texture: 'grain', textureStrength: 25, hover: 'lift' },
-      bgImage: 'radial-gradient(ellipse 1000px 620px at 50% 118%, rgba(242,177,84,0.20), transparent 62%), conic-gradient(from 200deg at 72% 28%, rgba(95,212,255,0.10), rgba(0,59,111,0) 22%, rgba(95,212,255,0.08) 48%, rgba(0,59,111,0) 74%, rgba(95,212,255,0.10)), radial-gradient(1200px 760px at 72% 28%, rgba(0,74,145,0.55), transparent 70%)',
-      bg: '#020d1c', surface: '#062240', surface2: '#0b3058', text: '#eef4fb', muted: '#a1b7d1', accent: '#f2b154', accent2: '#5fd4ff' },
+    tardis: { name: 'TARDIS (11. Doktor)', fx: 'tardis', preset: { font: 'condensed', radius: 2, bgStyle: 'theme', texture: 'grain', textureStrength: 22, hover: 'lift', navPills: true, headerIslands: true },
+      bgImage: 'radial-gradient(ellipse 1000px 620px at 50% 118%, rgba(242,177,84,0.22), transparent 62%), radial-gradient(900px 600px at 78% 30%, rgba(95,212,255,0.14), transparent 65%), radial-gradient(1300px 800px at 70% 30%, rgba(0,74,145,0.55), transparent 72%)',
+      bg: '#020c1a', surface: '#062240', surface2: '#0b3058', text: '#eef4fb', muted: '#a1b7d1', accent: '#f2b154', accent2: '#5fd4ff' },
+    lcars: { name: 'LCARS (Star Trek)', fx: 'lcars', preset: { font: 'lcars', radius: 0, bgStyle: 'solid', texture: 'none', hover: 'none', navPills: true, headerIslands: true },
+      bg: '#000000', surface: '#0a0a12', surface2: '#15151f', text: '#ffcc99', muted: '#9999cc', accent: '#ff9900', accent2: '#cc99cc' },
     glass: { name: 'Glass', glass: true, bg: '#0a0f1f', surface: '#151b33', surface2: '#212a4a', text: '#f4f6ff', muted: '#aeb6d4', accent: '#7aa2ff', accent2: '#c77dff' },
     jellydrax: { name: 'JellyDrax', bg: '#0d0b14', surface: '#17141f', surface2: '#231e2f', text: '#f2eefa', muted: '#a9a1b8', accent: '#9b5cff', accent2: '#00c2ff' },
     midnight: { name: 'Midnight', bg: '#090d18', surface: '#111827', surface2: '#1b2438', text: '#e8ecf7', muted: '#98a2bd', accent: '#4f8cff', accent2: '#8b5cf6' },
@@ -67,6 +69,7 @@
     noto: '"Noto Sans", "Segoe UI", sans-serif',
     serif: 'Georgia, "Times New Roman", serif',
     mono: '"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace',
+    lcars: '"JDX Antonio", "Bahnschrift Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif',
     condensed: '"Bahnschrift SemiCondensed", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", sans-serif'
   };
 
@@ -359,6 +362,7 @@
     r.classList.toggle('jdx-refraction', !!(S.liquid && S.refraction));
     if (S.liquid) ensureLiquidFilter();
     if (rainWanted() || RAIN.el) ensureRain();
+    if (curFx() || DECO.el) ensureDeco();
     r.setAttribute('data-jdx-banner', S.detailBanner || 'color');
     r.classList.toggle('jdx-reduce-motion', !!S.reduceMotion);
     r.classList.toggle('jdx-noscrollbar', !!S.hideScrollbar);
@@ -370,7 +374,8 @@
     if (!S.navPills || !S.navCenter) r.classList.remove('jdx-nav-center');
     r.classList.toggle('jdx-cyber', !!(THEMES[S.theme] && THEMES[S.theme].cyber));
     var fx = (THEMES[S.theme] && THEMES[S.theme].fx) || '';
-    ['witcher', 'warframe', 'matrix', 'tardis'].forEach(function (n) { r.classList.toggle('jdx-fx-' + n, n === fx); });
+    FX_NAMES.forEach(function (n) { r.classList.toggle('jdx-fx-' + n, n === fx); });
+    r.classList.toggle('jdx-fxanim', !!(S.fxAnim && !S.reduceMotion));
     r.style.setProperty('--jdx-home-label', /^de/i.test(navigator.language || '') ? '"Startseite"' : '"Home"');
     r.classList.toggle('jdx-epanel', !!(S.player.theme && S.player.episodePanel));
     r.classList.toggle('jdx-hide-osd-actions', !!S.player.hideTopActions);
@@ -408,13 +413,41 @@
     document.body.appendChild(wrap.firstChild);
   }
 
+  // ------------------------------------------------- Theme-Dekor (eigene Ebenen, nur Optik)
+  // Witcher: ziehender Nebel und Glut · Warframe: HUD-Linien · TARDIS: Rundellen-Wand und
+  // Kreisschrift · LCARS: der typische Rahmen aus Ecken und Balken. Hinter dem Inhalt im
+  // Hintergrund-Container, LCARS als Rahmen über der Seite (klickt nichts ab).
+  var FX_NAMES = ['witcher', 'warframe', 'matrix', 'tardis', 'lcars'];
+  function curFx() { return (THEMES[S.theme] || {}).fx || ''; }
+  var DECO_HTML = {
+    witcher: '<i class="wt-fog wt-fog-a"></i><i class="wt-fog wt-fog-b"></i><i class="wt-embers"></i><i class="wt-embers wt-embers-b"></i>',
+    warframe: '<i class="wf-corner wf-tl"></i><i class="wf-corner wf-tr"></i><i class="wf-corner wf-bl"></i><i class="wf-corner wf-br"></i><i class="wf-rule"></i><i class="wf-sweep"></i>',
+    tardis: '<i class="td-roundels"></i><i class="td-rings"></i><i class="td-rings td-rings-b"></i>',
+    lcars: '<i class="lc-back"></i>' +
+      '<i class="lc-elbow lc-e1"></i><i class="lc-bar lc-b1"><b style="flex:5"></b><b style="flex:1.2"></b><b style="flex:3"></b><b style="flex:.6"></b><b style="flex:2"></b></i>' +
+      '<i class="lc-elbow lc-e2"></i><i class="lc-bar lc-b2"><b style="flex:2"></b><b style="flex:.7"></b><b style="flex:4"></b><b style="flex:1.4"></b><b style="flex:.5"></b></i>' +
+      '<i class="lc-col"><b><span>03-4127</span></b><b><span>47-0915</span></b><b><span>12-6610</span></b><b><span>88-2001</span></b><b><span>05-7734</span></b></i>'
+  };
+  var DECO = { el: null, fx: '' };
+  function ensureDeco() {
+    var fx = curFx(), html = DECO_HTML[fx];
+    var host = fx === 'lcars' ? document.body : document.querySelector('.backgroundContainer');
+    if (!html || !host) { if (DECO.el) { DECO.el.remove(); DECO.el = null; } return; }
+    if (DECO.el && DECO.fx === fx && DECO.el.parentNode === host) return;
+    if (DECO.el) DECO.el.remove();
+    DECO.el = el('div', { id: 'jdx-deco', class: 'jdx-deco-' + fx, 'aria-hidden': 'true' });
+    DECO.el.innerHTML = html;
+    DECO.fx = fx;
+    if (fx === 'lcars') host.appendChild(DECO.el); else host.insertBefore(DECO.el, host.firstChild);
+  }
+
   // ------------------------------------------------- Matrix: Zeichenregen im Hintergrund
   // Canvas im Hintergrund-Container (hinter dem Inhalt, unter der Struktur-Ebene). Läuft mit
   // ~18 Bildern/s und nur, wenn er zu sehen ist: nicht im Player, nicht in verstecktem Fenster.
   var RAIN = { el: null, ctx: null, drops: [], timer: 0, w: 0, h: 0 };
   var RAIN_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789Z:.=*+-<>';
   function rainWanted() {
-    return (THEMES[S.theme] || {}).fx === 'matrix' && S.fxAnim && !S.reduceMotion;
+    return curFx() === 'matrix' && S.fxAnim && !S.reduceMotion;
   }
   function ensureRain() {
     var host = document.querySelector('.backgroundContainer');
@@ -1193,7 +1226,7 @@
   function updatePull() {
     if (!MB.el) return;
     MB.el.style.marginTop = '';
-    if (PULL_STYLES.indexOf(S.mediaBar.style) < 0 || !MB.visible) return;
+    if (PULL_STYLES.indexOf(S.mediaBar.style) < 0 || !MB.visible || curFx() === 'lcars') return;
     var top = MB.el.getBoundingClientRect().top + window.scrollY;
     if (top > 0 && top < 400) MB.el.style.marginTop = (-top) + 'px';
   }
@@ -1727,7 +1760,7 @@
   ];
   var PAGE_ANIMS = [['rise', 'Von unten einblenden'], ['fade', 'Einblenden'], ['scale', 'Heranzoomen'], ['slide', 'Seitlich hereingleiten'], ['none', 'Keine']];
   var BG_STYLES = [['theme', 'Theme-eigener Hintergrund'], ['glow', 'Sanfter Farbschein'], ['gradient', 'Farbverlauf'], ['solid', 'Einfarbig']];
-  var FONT_OPTS = [['segoe', 'Segoe UI (Windows)'], ['bahnschrift', 'Bahnschrift'], ['noto', 'Noto Sans (Jellyfin)'], ['serif', 'Georgia (Serifen)'], ['mono', 'Monospace (Terminal)'], ['condensed', 'Schmal (Condensed)']];
+  var FONT_OPTS = [['segoe', 'Segoe UI (Windows)'], ['bahnschrift', 'Bahnschrift'], ['noto', 'Noto Sans (Jellyfin)'], ['serif', 'Georgia (Serifen)'], ['mono', 'Monospace (Terminal)'], ['condensed', 'Schmal (Condensed)'], ['lcars', 'Antonio (LCARS)']];
 
   var activeTab = 'design';
   var needsReload = false;

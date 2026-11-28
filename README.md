@@ -25,10 +25,12 @@ Entwickelt für **Jellyfin 12.4** (funktioniert auch mit 10.10/10.11).
 Öffnen über das **Paletten-Symbol** in der Kopfleiste (neben der Suche), mit **Strg + ,** oder über das
 Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und werden in der App gespeichert.
 
-- **Design** – 17 fertige Themes: Liquid Glass, Glass Noir, Glass Obsidian, **Cyberpunk 2077** (Gelb auf
-  Schwarz, abgeschrägte Ecken, Scanlines, Glitch-Hover), **The Witcher 3** (Leder, Gold, Serifen,
-  Ornamente), **Warframe** (dunkles Glas, Gold und Energie-Blau), **Matrix** (Terminal-Grün mit animiertem
-  Zeichenregen), **TARDIS (11. Doktor)** (TARDIS-Blau, Konsolen-Kupfer, Rubriken als Leuchtschild), Glass, JellyDrax, Midnight, AMOLED, Kino, Dracula,
+- **Design** – 18 fertige Themes: Liquid Glass, Glass Noir, Glass Obsidian, **Cyberpunk 2077** (Gelb auf
+  Schwarz, abgeschrägte Ecken, Scanlines, Glitch-Hover), **The Witcher 3** (rauchiges Anthrazit, Silberrahmen,
+  glutroter Pinselstrich, ziehender Nebel und Glut), **Warframe** (Orbiter-HUD mit abgeschrägten Ecken und
+  Cyan-Haarlinien), **Matrix** (Terminal-Grün mit Zeichenregen), **TARDIS (11. Doktor)** (Polizeibox-Schilder,
+  Milchglasfenster, Türkassetten, Rundellen-Wand), **LCARS (Star Trek)** (Rahmen aus Ecken und Balken,
+  Pillen-Buttons), Glass, JellyDrax, Midnight, AMOLED, Kino, Dracula,
   Ozean, Sonnenuntergang, Jellyfin Klassik; dazu **eigene Farben**, Hintergrund-Stil, **Struktur** (Körnung,
   Film-Körnung, Punktraster, Linien, Leinen, Scanlines, Raster, Vignette – Stärke per Regler), Eckenradius,
   Schriftart, Glas-Optik, **Kopfleiste als schwebende Glas-Inseln** (ohne durchgehende Leiste) und die
@@ -70,11 +72,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 
 ## Installation
 
-**Installer:** `JellyDrax-Setup-2.13.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
+**Installer:** `JellyDrax-Setup-2.14.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
 `%LOCALAPPDATA%\Programs\JellyDrax`, legt einen **Startmenü-Eintrag** an (optional Desktop-Verknüpfung) und
 erscheint unter *Einstellungen → Apps → Installierte Apps*. Eine vorhandene Installation von
 „Jellyfin Desktop“ wird ersetzt – Server, Anmeldung und Fensterposition werden übernommen.
-Stille Installation: `JellyDrax-Setup-2.13.0.exe /S`.
+Stille Installation: `JellyDrax-Setup-2.14.0.exe /S`.
 
 **Ohne Installation:** `JellyDrax.exe` direkt ausführen (kein .NET nötig).
 
@@ -165,7 +167,7 @@ Server, sofern nicht `--enable-vaapi` und ein passender VA-API-Treiber die Hardw
 
 ```
 dotnet publish src/JellyDrax -c Release -o dist
-makensis -DVERSION=2.13.0 installer/JellyDrax.nsi
+makensis -DVERSION=2.14.0 installer/JellyDrax.nsi
 ```
 
 Benötigt das .NET 8 SDK und für den Installer [NSIS](https://nsis.sourceforge.io).
@@ -173,3 +175,8 @@ Der GitHub-Workflow in `.github/workflows/build.yml` baut Windows- und Linux-Pak
 einer neuen Versionsnummer automatisch ein Release an. Es bleiben immer nur die **neuesten 3 Releases**
 online; ältere werden samt Tag automatisch gelöscht. Damit alle Pakete im Release landen, müssen
 `<Version>` in `src/JellyDrax/JellyDrax.csproj` und `version` in `linux/package.json` übereinstimmen.
+
+## Schriften
+
+Eingebettet sind **Antonio** (LCARS-Design) und **Cinzel** (Witcher-Design), beide unter der
+SIL Open Font License 1.1 – Lizenztexte in `src/JellyDrax/Assets/fonts/`.
