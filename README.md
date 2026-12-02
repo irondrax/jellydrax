@@ -28,7 +28,7 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 - **Design** – 11 fertige Themes: **Liquid Glass** (klares Glas mit Linsen-Lichtbrechung an den Rändern,
   der Farbhintergrund federt beim Scrollen), Glass Noir, **Cyberpunk 2077** (Gelb auf Schwarz, abgeschrägte Ecken,
   Scanlines, Glitch-Hover), **The Witcher 3** (rauchiges Anthrazit, Silberrahmen, glutroter Pinselstrich, Nebel
-  und Glut), **Kintsugi** (schwarzer Lack mit Goldadern, Goldnähten und Blattgold), Glass, JellyDrax, Midnight,
+  und Glut), **Onyx & Gold** (glänzendes Schwarz, Messing nur als feine Visier-Linien und Mäander-Ornament), Glass, JellyDrax, Midnight,
   AMOLED, Kino, Jellyfin Klassik; dazu **eigene Farben**, Hintergrund-Stil, **Struktur** (Körnung,
   Film-Körnung, Punktraster, Linien, Leinen, Scanlines, Raster, Vignette – Stärke per Regler), Eckenradius,
   Schriftart, Glas-Optik, **Kopfleiste als schwebende Glas-Inseln** (ohne durchgehende Leiste) und die
@@ -71,11 +71,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 
 ## Installation
 
-**Installer:** `JellyDrax-Setup-2.16.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
+**Installer:** `JellyDrax-Setup-2.17.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
 `%LOCALAPPDATA%\Programs\JellyDrax`, legt einen **Startmenü-Eintrag** an (optional Desktop-Verknüpfung) und
 erscheint unter *Einstellungen → Apps → Installierte Apps*. Eine vorhandene Installation von
 „Jellyfin Desktop“ wird ersetzt – Server, Anmeldung und Fensterposition werden übernommen.
-Stille Installation: `JellyDrax-Setup-2.16.0.exe /S`.
+Stille Installation: `JellyDrax-Setup-2.17.0.exe /S`.
 
 **Ohne Installation:** `JellyDrax.exe` direkt ausführen (kein .NET nötig).
 
@@ -166,7 +166,7 @@ Server, sofern nicht `--enable-vaapi` und ein passender VA-API-Treiber die Hardw
 
 ```
 dotnet publish src/JellyDrax -c Release -o dist
-makensis -DVERSION=2.16.0 installer/JellyDrax.nsi
+makensis -DVERSION=2.17.0 installer/JellyDrax.nsi
 ```
 
 Benötigt das .NET 8 SDK und für den Installer [NSIS](https://nsis.sourceforge.io).

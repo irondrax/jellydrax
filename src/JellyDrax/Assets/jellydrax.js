@@ -31,9 +31,9 @@
     witcher: { name: 'The Witcher 3', fx: 'witcher', preset: { font: 'serif', radius: 0, bgStyle: 'theme', texture: 'film', textureStrength: 55, hover: 'diagonal', navPills: true, headerIslands: true },
       bgImage: 'radial-gradient(1400px 760px at 18% -6%, rgba(130,120,108,0.20), transparent 62%), radial-gradient(1000px 640px at 92% 28%, rgba(96,90,84,0.16), transparent 66%), radial-gradient(1300px 520px at 50% 112%, rgba(176,52,40,0.24), transparent 62%), radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(0,0,0,0.72) 100%)',
       bg: '#0b0a09', surface: '#161412', surface2: '#221e1a', text: '#ece6d7', muted: '#9d9587', accent: '#b8382c', accent2: '#cdbf9f' },
-    kintsugi: { name: 'Kintsugi (Schwarz & Gold)', fx: 'kintsugi', preset: { font: 'segoe', radius: 3, bgStyle: 'theme', texture: 'grain', textureStrength: 30, hover: 'glare', navPills: true, headerIslands: true },
-      bgImage: 'radial-gradient(1100px 700px at 8% -10%, rgba(212,175,55,0.13), transparent 60%), radial-gradient(900px 640px at 100% 110%, rgba(212,175,55,0.10), transparent 62%), radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(0,0,0,0.6) 100%)',
-      bg: '#070605', surface: '#11100e', surface2: '#1b1916', text: '#efe8d8', muted: '#a39a86', accent: '#d4af37', accent2: '#f2d47c' },
+    kintsugi: { name: 'Onyx & Gold', fx: 'kintsugi', preset: { font: 'segoe', radius: 4, bgStyle: 'theme', texture: 'none', hover: 'glare', navPills: true, headerIslands: true },
+      bgImage: 'radial-gradient(1000px 560px at 20% -10%, rgba(255,255,255,0.05), transparent 60%), radial-gradient(900px 520px at 100% 108%, rgba(184,156,88,0.06), transparent 62%), radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,0.55) 100%)',
+      bg: '#08090a', surface: '#111214', surface2: '#1b1c1f', text: '#e7e3d8', muted: '#9b968a', accent: '#b89c58', accent2: '#d9d4c6' },
     glass: { name: 'Glass', glass: true, bg: '#0a0f1f', surface: '#151b33', surface2: '#212a4a', text: '#f4f6ff', muted: '#aeb6d4', accent: '#7aa2ff', accent2: '#c77dff' },
     jellydrax: { name: 'JellyDrax', bg: '#0d0b14', surface: '#17141f', surface2: '#231e2f', text: '#f2eefa', muted: '#a9a1b8', accent: '#9b5cff', accent2: '#00c2ff' },
     midnight: { name: 'Midnight', bg: '#090d18', surface: '#111827', surface2: '#1b2438', text: '#e8ecf7', muted: '#98a2bd', accent: '#4f8cff', accent2: '#8b5cf6' },
@@ -460,13 +460,13 @@
   }, { passive: true });
 
   // ------------------------------------------------- Theme-Dekor (eigene Ebenen, nur Optik)
-  // Witcher: ziehender Nebel und Glut · Kintsugi: Goldadern mit wanderndem Schimmer.
+  // Witcher: ziehender Nebel und Glut · Onyx & Gold: Lackglanz, Visier-Linien, Mäander-Band.
   // Liegt hinter dem Inhalt im Hintergrund-Container.
   var FX_NAMES = ['witcher', 'kintsugi'];
   function curFx() { return (THEMES[S.theme] || {}).fx || ''; }
   var DECO_HTML = {
     witcher: '<i class="wt-fog wt-fog-a"></i><i class="wt-fog wt-fog-b"></i><i class="wt-embers"></i><i class="wt-embers wt-embers-b"></i>',
-    kintsugi: '<i class="kt-veins"></i><i class="kt-shine"></i>'
+    kintsugi: '<i class="og-gloss"></i><i class="og-vis og-vis-l"></i><i class="og-vis og-vis-r"></i><i class="og-meander"></i>'
   };
   var DECO = { el: null, fx: '' };
   function ensureDeco() {
@@ -2140,7 +2140,7 @@
       add(colorGrid());
       add(el('h3', { text: 'Darstellung' }));
       add(row('Hintergrund', 'Keine Bilder aus der Mediathek – nur Farbe', selectCtl('bgStyle', BG_STYLES)));
-      add(row('Animierter Theme-Hintergrund', 'Z. B. Nebel und Glut bei The Witcher 3, schimmerndes Gold bei Kintsugi (ruht im Player und bei „Animationen reduzieren“)', toggleCtl('fxAnim')));
+      add(row('Animierter Theme-Hintergrund', 'Z. B. Nebel und Glut bei The Witcher 3, Lackglanz bei Onyx & Gold (ruht im Player und bei „Animationen reduzieren“)', toggleCtl('fxAnim')));
       add(row('Struktur', 'Feine Oberfläche für den Hintergrund – sehr dezent', selectCtl('texture', [['none', 'Keine (glatt)'], ['grain', 'Körnung (fein)'], ['film', 'Körnung (Film)'], ['dots', 'Punktraster'], ['lines', 'Feine Linien'], ['canvas', 'Leinen'], ['scan', 'Scanlines'], ['grid', 'Feines Raster'], ['vignette', 'Vignette (Ränder dunkler)']])));
       add(row('Stärke der Struktur', null, rangeCtl('textureStrength', 5, 100, 5, function (v) { return v + ' %'; })));
       add(row('Eckenradius', 'Karten, Schaltflächen und Dialoge', rangeCtl('radius', 0, 24, 1, px)));
