@@ -25,13 +25,11 @@ Entwickelt für **Jellyfin 12.4** (funktioniert auch mit 10.10/10.11).
 Öffnen über das **Paletten-Symbol** in der Kopfleiste (neben der Suche), mit **Strg + ,** oder über das
 Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und werden in der App gespeichert.
 
-- **Design** – 18 fertige Themes: Liquid Glass, Glass Noir, Glass Obsidian, **Cyberpunk 2077** (Gelb auf
-  Schwarz, abgeschrägte Ecken, Scanlines, Glitch-Hover), **The Witcher 3** (rauchiges Anthrazit, Silberrahmen,
-  glutroter Pinselstrich, ziehender Nebel und Glut), **Warframe** (Orbiter-HUD mit abgeschrägten Ecken und
-  Cyan-Haarlinien), **Matrix** (Terminal-Grün mit Zeichenregen), **TARDIS (11. Doktor)** (Polizeibox-Schilder,
-  Milchglasfenster, Türkassetten, Rundellen-Wand), **LCARS (Star Trek)** (Rahmen aus Ecken und Balken,
-  Pillen-Buttons), Glass, JellyDrax, Midnight, AMOLED, Kino, Dracula,
-  Ozean, Sonnenuntergang, Jellyfin Klassik; dazu **eigene Farben**, Hintergrund-Stil, **Struktur** (Körnung,
+- **Design** – 11 fertige Themes: **Liquid Glass** (klares Glas mit Linsen-Lichtbrechung an den Rändern,
+  der Farbhintergrund federt beim Scrollen), Glass Noir, **Cyberpunk 2077** (Gelb auf Schwarz, abgeschrägte Ecken,
+  Scanlines, Glitch-Hover), **The Witcher 3** (rauchiges Anthrazit, Silberrahmen, glutroter Pinselstrich, Nebel
+  und Glut), **Kintsugi** (schwarzer Lack mit Goldadern, Goldnähten und Blattgold), Glass, JellyDrax, Midnight,
+  AMOLED, Kino, Jellyfin Klassik; dazu **eigene Farben**, Hintergrund-Stil, **Struktur** (Körnung,
   Film-Körnung, Punktraster, Linien, Leinen, Scanlines, Raster, Vignette – Stärke per Regler), Eckenradius,
   Schriftart, Glas-Optik, **Kopfleiste als schwebende Glas-Inseln** (ohne durchgehende Leiste) und die
   **Navigation als Pillen-Leiste** (Startseite, Favoriten, Bibliotheken) mittig in der
@@ -53,7 +51,7 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 - **Bewertungen** – IMDb, Rotten Tomatoes, Metacritic (und Community ★) in der Media Bar und auf
   Film-/Serienseiten; jede Quelle schaltbar, Größe per Regler. IMDb/Metacritic über einen kostenlosen
   OMDb-Schlüssel (omdbapi.com), Ergebnisse werden 14 Tage zwischengespeichert.
-- **Player** – Videoplayer im Theme-Design mit **kompakter Steuerleiste** (weniger Bildschirmfläche) und
+- **Player** – Videoplayer im Theme-Design mit **kompakter Steuerleiste** (weniger Bildschirmfläche), wahlweise als **Glasfläche**, und
   **mittig angeordneten Medien-Buttons** (Endzeit links, übrige Buttons rechts; bei zu wenig Platz automatisch
   wie bisher). Das Fenster des Plugins „In-Player Episode Preview“ erscheint als **Panel am rechten Rand**
   über der Steuerleiste im Design des Themes. Die Steuerung blendet sich nach 2 Sekunden aus (einstellbar:
@@ -61,10 +59,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
   Wiedergabe begonnen hat (Jellyfin selbst kann das nicht). Nur Optik: Player-Plugins funktionieren unverändert.
 - **Updates** (Windows) – Suche nach neuen Versionen und Update mit einem Klick (Installer im Hintergrund bzw.
   Austausch der EXE, SHA-256-geprüft), automatische Prüfung beim Start.
-- **Animationen** – Hover über Poster/Medienfelder: *Elegant* (wie ElegantFin: feiner Rahmen wird weiß,
-  leichter Zoom, Lichtstreifen über das Bild), Anheben, Bild-Zoom, Lichtreflex, **Glitch** (kurzer RGB-Versatz wie in Cyberpunk 2077), keine – mit Live-Vorschau. Seitenwechsel-Animation und
+- **Animationen** – Hover über Poster/Medienfelder: **Diagonal** (Karte rückt dezent schräg, Bild gleitet gegenläufig), Anheben,
+  Lichtreflex, **Glanzpunkt** (Lichtfleck folgt der Maus), **Glitch** (kurzer RGB-Versatz wie in Cyberpunk 2077), keine – mit Live-Vorschau. Seitenwechsel-Animation und
   Geschwindigkeit aller Animationen, Schalter „Animationen reduzieren“ (unabhängig von der Windows-Einstellung).
-- **Startseite** – Genre-Rubriken (Action, Komödie, Science-Fiction …; gleiche Genres in verschiedenen
+- **Startseite** – **Top 10 der Woche** (die beliebtesten Filme und Serien wie bei Netflix, aus den Wiedergaben
+  aller Benutzer der letzten 7 Tage, jede Kalenderwoche neu), Genre-Rubriken mit Jellyfins Rechtsklick-Menü (Action, Komödie, Science-Fiction …; gleiche Genres in verschiedenen
   Schreibweisen/Sprachen werden zusammengefasst), Scrollleiste ausblenden, Hintergrundbilder aus der Mediathek (Standard: aus), Banner auf Film-/Serienseiten
   (Farbverlauf oder Bild), Rubriken-Reihe zentrieren,
   Titel der ersten Rubrik („Meine Medien“) ausblenden, Plugin-Media-Bar ausblenden (inkl. des Platzes, den das Plugin auf der Startseite reserviert, und seiner Trailer).
@@ -72,11 +71,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 
 ## Installation
 
-**Installer:** `JellyDrax-Setup-2.14.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
+**Installer:** `JellyDrax-Setup-2.15.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
 `%LOCALAPPDATA%\Programs\JellyDrax`, legt einen **Startmenü-Eintrag** an (optional Desktop-Verknüpfung) und
 erscheint unter *Einstellungen → Apps → Installierte Apps*. Eine vorhandene Installation von
 „Jellyfin Desktop“ wird ersetzt – Server, Anmeldung und Fensterposition werden übernommen.
-Stille Installation: `JellyDrax-Setup-2.14.0.exe /S`.
+Stille Installation: `JellyDrax-Setup-2.15.0.exe /S`.
 
 **Ohne Installation:** `JellyDrax.exe` direkt ausführen (kein .NET nötig).
 
@@ -167,7 +166,7 @@ Server, sofern nicht `--enable-vaapi` und ein passender VA-API-Treiber die Hardw
 
 ```
 dotnet publish src/JellyDrax -c Release -o dist
-makensis -DVERSION=2.14.0 installer/JellyDrax.nsi
+makensis -DVERSION=2.15.0 installer/JellyDrax.nsi
 ```
 
 Benötigt das .NET 8 SDK und für den Installer [NSIS](https://nsis.sourceforge.io).
@@ -178,5 +177,5 @@ online; ältere werden samt Tag automatisch gelöscht. Damit alle Pakete im Rele
 
 ## Schriften
 
-Eingebettet sind **Antonio** (LCARS-Design) und **Cinzel** (Witcher-Design), beide unter der
-SIL Open Font License 1.1 – Lizenztexte in `src/JellyDrax/Assets/fonts/`.
+Eingebettet ist **Cinzel** (Witcher-Design) unter der SIL Open Font License 1.1 – Lizenztext in
+`src/JellyDrax/Assets/fonts/`.

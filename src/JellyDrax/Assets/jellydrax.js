@@ -26,30 +26,19 @@
   var THEMES = {
     liquid: { name: 'Liquid Glass', glass: true, liquid: true, bg: '#060912', surface: '#121a30', surface2: '#1d2745', text: '#ffffff', muted: '#bcc5df', accent: '#5ac8fa', accent2: '#bf5af2' },
     glassnoir: { name: 'Glass Noir', glass: true, darkGlass: true, bg: '#030305', surface: '#0c0c11', surface2: '#16161d', text: '#f3f3f7', muted: '#9d9daa', accent: '#8e9bff', accent2: '#c58bff' },
-    glassobsidian: { name: 'Glass Obsidian', glass: true, darkGlass: true, bg: '#01050a', surface: '#07111b', surface2: '#0e1c2a', text: '#eaf3fb', muted: '#8fa4b6', accent: '#38bdf8', accent2: '#6366f1' },
     cyberpunk: { name: 'Cyberpunk 2077', cyber: true, preset: { font: 'bahnschrift', radius: 0, bgStyle: 'solid', texture: 'scan', textureStrength: 45, hover: 'glitch' },
       bg: '#06060a', surface: '#101014', surface2: '#1a1a20', text: '#f6f3e4', muted: '#a8a48c', accent: '#fcee09', accent2: '#00f0ff' },
-    witcher: { name: 'The Witcher 3', fx: 'witcher', preset: { font: 'serif', radius: 0, bgStyle: 'theme', texture: 'film', textureStrength: 55, hover: 'elegant', navPills: true, headerIslands: true },
+    witcher: { name: 'The Witcher 3', fx: 'witcher', preset: { font: 'serif', radius: 0, bgStyle: 'theme', texture: 'film', textureStrength: 55, hover: 'diagonal', navPills: true, headerIslands: true },
       bgImage: 'radial-gradient(1400px 760px at 18% -6%, rgba(130,120,108,0.20), transparent 62%), radial-gradient(1000px 640px at 92% 28%, rgba(96,90,84,0.16), transparent 66%), radial-gradient(1300px 520px at 50% 112%, rgba(176,52,40,0.24), transparent 62%), radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(0,0,0,0.72) 100%)',
       bg: '#0b0a09', surface: '#161412', surface2: '#221e1a', text: '#ece6d7', muted: '#9d9587', accent: '#b8382c', accent2: '#cdbf9f' },
-    warframe: { name: 'Warframe', fx: 'warframe', glass: true, darkGlass: true, preset: { font: 'segoe', radius: 0, bgStyle: 'theme', texture: 'grid', textureStrength: 18, hover: 'lift', navPills: true, headerIslands: true },
-      bgImage: 'radial-gradient(1100px 660px at 72% -12%, rgba(71,201,245,0.22), transparent 60%), radial-gradient(760px 520px at -4% 62%, rgba(71,201,245,0.09), transparent 70%), radial-gradient(900px 520px at 102% 112%, rgba(227,192,122,0.11), transparent 60%), linear-gradient(180deg, #061019 0%, #020406 75%)',
-      bg: '#03070b', surface: '#0a141d', surface2: '#11212e', text: '#e2f4fb', muted: '#80a5b6', accent: '#47c9f5', accent2: '#e3c07a' },
-    matrix: { name: 'Matrix', fx: 'matrix', preset: { font: 'mono', radius: 0, bgStyle: 'solid', texture: 'scan', textureStrength: 30, hover: 'elegant' },
-      bg: '#000400', surface: '#021006', surface2: '#05200c', text: '#c9ffd2', muted: '#5fae6c', accent: '#00ff41', accent2: '#00a82b' },
-    tardis: { name: 'TARDIS (11. Doktor)', fx: 'tardis', preset: { font: 'condensed', radius: 2, bgStyle: 'theme', texture: 'grain', textureStrength: 22, hover: 'lift', navPills: true, headerIslands: true },
-      bgImage: 'radial-gradient(ellipse 1000px 620px at 50% 118%, rgba(242,177,84,0.22), transparent 62%), radial-gradient(900px 600px at 78% 30%, rgba(95,212,255,0.14), transparent 65%), radial-gradient(1300px 800px at 70% 30%, rgba(0,74,145,0.55), transparent 72%)',
-      bg: '#020c1a', surface: '#062240', surface2: '#0b3058', text: '#eef4fb', muted: '#a1b7d1', accent: '#f2b154', accent2: '#5fd4ff' },
-    lcars: { name: 'LCARS (Star Trek)', fx: 'lcars', preset: { font: 'lcars', radius: 0, bgStyle: 'solid', texture: 'none', hover: 'none', navPills: true, headerIslands: true },
-      bg: '#000000', surface: '#0a0a12', surface2: '#15151f', text: '#ffcc99', muted: '#9999cc', accent: '#ff9900', accent2: '#cc99cc' },
+    kintsugi: { name: 'Kintsugi (Schwarz & Gold)', fx: 'kintsugi', preset: { font: 'segoe', radius: 3, bgStyle: 'theme', texture: 'grain', textureStrength: 30, hover: 'glare', navPills: true, headerIslands: true },
+      bgImage: 'radial-gradient(1100px 700px at 8% -10%, rgba(212,175,55,0.13), transparent 60%), radial-gradient(900px 640px at 100% 110%, rgba(212,175,55,0.10), transparent 62%), radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(0,0,0,0.6) 100%)',
+      bg: '#070605', surface: '#11100e', surface2: '#1b1916', text: '#efe8d8', muted: '#a39a86', accent: '#d4af37', accent2: '#f2d47c' },
     glass: { name: 'Glass', glass: true, bg: '#0a0f1f', surface: '#151b33', surface2: '#212a4a', text: '#f4f6ff', muted: '#aeb6d4', accent: '#7aa2ff', accent2: '#c77dff' },
     jellydrax: { name: 'JellyDrax', bg: '#0d0b14', surface: '#17141f', surface2: '#231e2f', text: '#f2eefa', muted: '#a9a1b8', accent: '#9b5cff', accent2: '#00c2ff' },
     midnight: { name: 'Midnight', bg: '#090d18', surface: '#111827', surface2: '#1b2438', text: '#e8ecf7', muted: '#98a2bd', accent: '#4f8cff', accent2: '#8b5cf6' },
     amoled: { name: 'AMOLED', bg: '#000000', surface: '#0b0b0b', surface2: '#171717', text: '#ffffff', muted: '#9a9a9a', accent: '#f2f2f2', accent2: '#9e9e9e' },
     cinema: { name: 'Kino', bg: '#0b0b0b', surface: '#161616', surface2: '#232323', text: '#f5f5f5', muted: '#a3a3a3', accent: '#e50914', accent2: '#ff5a36' },
-    dracula: { name: 'Dracula', bg: '#1e1f29', surface: '#282a36', surface2: '#343746', text: '#f8f8f2', muted: '#a4a8c6', accent: '#bd93f9', accent2: '#ff79c6' },
-    ocean: { name: 'Ozean', bg: '#04131c', surface: '#0a2230', surface2: '#10313f', text: '#e3f4fb', muted: '#8fb3c2', accent: '#00b4d8', accent2: '#48e5c2' },
-    sunset: { name: 'Sonnenuntergang', bg: '#140c0c', surface: '#221413', surface2: '#311c1a', text: '#fbeee8', muted: '#c4a39a', accent: '#ff7a45', accent2: '#ff3d77' },
     jellyfin: { name: 'Jellyfin Klassik', bg: '#101010', surface: '#202020', surface2: '#2c2c2c', text: '#ffffff', muted: '#b3b3b3', accent: '#00a4dc', accent2: '#aa5cc3' }
   };
 
@@ -69,7 +58,6 @@
     noto: '"Noto Sans", "Segoe UI", sans-serif',
     serif: 'Georgia, "Times New Roman", serif',
     mono: '"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace',
-    lcars: '"JDX Antonio", "Bahnschrift Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif',
     condensed: '"Bahnschrift SemiCondensed", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", sans-serif'
   };
 
@@ -91,7 +79,7 @@
     radius: 12,
     font: 'segoe',
     glassHeader: true,
-    hover: 'elegant',
+    hover: 'diagonal',
     speed: 1,
     pageAnim: 'rise',
     backdrops: false,
@@ -105,6 +93,10 @@
       sort: 'random',
       count: 24,
       selected: null
+    },
+    top10: {
+      enabled: true,
+      types: 'both'
     },
     hideFirstTitle: true,
     centerLibraries: true,
@@ -133,6 +125,7 @@
     player: {
       theme: true,
       size: 'compact',
+      glass: false,
       centerControls: true,
       episodePanel: true,
       hideDelay: 2,
@@ -222,6 +215,9 @@
   // Entfernte Themes, Stile und Animationen auf ähnliche Varianten umstellen
   function migrate(st) {
     var themes = { liquidsunset: 'liquid', glassaurora: 'glass', nord: 'midnight', emerald: 'jellydrax', rose: 'jellydrax', royal: 'cinema', graphite: 'amoled' };
+    // entfernte Themes (2.15) -> ähnliches Theme
+    themes.glassobsidian = 'glassnoir'; themes.warframe = 'glassnoir'; themes.matrix = 'amoled'; themes.tardis = 'midnight';
+    themes.lcars = 'jellydrax'; themes.dracula = 'jellydrax'; themes.ocean = 'midnight'; themes.sunset = 'cinema';
     if (themes[st.theme]) {
       st.theme = themes[st.theme];
       st.glass = !!THEMES[st.theme].glass; st.liquid = !!THEMES[st.theme].liquid;
@@ -235,7 +231,9 @@
       if (st.mediaBar.animation === 'kenburns') st.mediaBar.kenburns = true;
       st.mediaBar.animation = anims[st.mediaBar.animation];
     }
-    if (st.hover === 'tilt' || st.hover === 'glow') st.hover = 'elegant';
+    var hovers = { tilt: 'diagonal', glow: 'diagonal', elegant: 'diagonal', zoom: 'lift' };
+    if (hovers[st.hover]) st.hover = hovers[st.hover];
+    if (st.font === 'lcars') st.font = 'condensed';
     return st;
   }
 
@@ -361,13 +359,13 @@
     r.classList.toggle('jdx-liquid', !!S.liquid);
     r.classList.toggle('jdx-refraction', !!(S.liquid && S.refraction));
     if (S.liquid) ensureLiquidFilter();
-    if (rainWanted() || RAIN.el) ensureRain();
     if (curFx() || DECO.el) ensureDeco();
     r.setAttribute('data-jdx-banner', S.detailBanner || 'color');
     r.classList.toggle('jdx-reduce-motion', !!S.reduceMotion);
     r.classList.toggle('jdx-noscrollbar', !!S.hideScrollbar);
     r.classList.toggle('jdx-player', !!S.player.theme);
     r.classList.toggle('jdx-player-compact', S.player.size === 'compact');
+    r.classList.toggle('jdx-player-glass', !!S.player.glass);
     r.classList.toggle('jdx-navpills', !!S.navPills);
     r.classList.toggle('jdx-hide-castsync', !!S.hideCastSync);
     r.classList.toggle('jdx-islands', !!S.headerIslands);
@@ -399,94 +397,82 @@
   }
 
   // SVG-Filter für die Lichtbrechung (backdrop-filter: url(#jdx-liquid-filter), nur Chromium/WebView2)
+  // Liquid Glass: Linsen-Filter für backdrop-filter. Eine Verschiebungskarte aus zwei Verläufen
+  // (rot = waagerecht, grün = senkrecht) lässt die Mitte klar und biegt den Inhalt an den Rändern
+  // wie bei einer Glaslinse – beim Scrollen verzieht sich so alles, was unter dem Glas durchläuft.
+  // Stärke relativ zur Elementgröße: jdx-lens (Pillen, Buttons), jdx-lens-soft (große Flächen),
+  // jdx-lens-y (nur oben/unten – für die rechte Insel, die aus mehreren Teilen besteht).
+  var LENS_X = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27 viewBox=%270 0 100 100%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27a%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%270%27%3E%3Cstop offset=%270%27 stop-color=%27rgb%28255,0,0%29%27/%3E%3Cstop offset=%27.025%27 stop-color=%27rgb%28214,0,0%29%27/%3E%3Cstop offset=%27.06%27 stop-color=%27rgb%28170,0,0%29%27/%3E%3Cstop offset=%27.1%27 stop-color=%27rgb%28142,0,0%29%27/%3E%3Cstop offset=%27.15%27 stop-color=%27rgb%28128,0,0%29%27/%3E%3Cstop offset=%27.85%27 stop-color=%27rgb%28128,0,0%29%27/%3E%3Cstop offset=%27.9%27 stop-color=%27rgb%28114,0,0%29%27/%3E%3Cstop offset=%27.94%27 stop-color=%27rgb%2886,0,0%29%27/%3E%3Cstop offset=%27.975%27 stop-color=%27rgb%2842,0,0%29%27/%3E%3Cstop offset=%271%27 stop-color=%27rgb%280,0,0%29%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27100%27 height=%27100%27 fill=%27url%28%23a%29%27/%3E%3C/svg%3E';
+  var LENS_Y = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27 viewBox=%270 0 100 100%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27a%27 x1=%270%27 y1=%270%27 x2=%270%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27rgb%280,255,0%29%27/%3E%3Cstop offset=%27.08%27 stop-color=%27rgb%280,210,0%29%27/%3E%3Cstop offset=%27.18%27 stop-color=%27rgb%280,160,0%29%27/%3E%3Cstop offset=%27.3%27 stop-color=%27rgb%280,134,0%29%27/%3E%3Cstop offset=%27.42%27 stop-color=%27rgb%280,128,0%29%27/%3E%3Cstop offset=%27.58%27 stop-color=%27rgb%280,128,0%29%27/%3E%3Cstop offset=%27.7%27 stop-color=%27rgb%280,122,0%29%27/%3E%3Cstop offset=%27.82%27 stop-color=%27rgb%280,96,0%29%27/%3E%3Cstop offset=%27.92%27 stop-color=%27rgb%280,46,0%29%27/%3E%3Cstop offset=%271%27 stop-color=%27rgb%280,0,0%29%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27100%27 height=%27100%27 fill=%27url%28%23a%29%27/%3E%3C/svg%3E';
+  var LENS_FLAT = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27 viewBox=%270 0 100 100%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27a%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%270%27%3E%3Cstop offset=%270%27 stop-color=%27rgb%28128,0,0%29%27/%3E%3Cstop offset=%271%27 stop-color=%27rgb%28128,0,0%29%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27100%27 height=%27100%27 fill=%27url%28%23a%29%27/%3E%3C/svg%3E';
+  function lensFilter(id, mapX, scale) {
+    return '<filter id="' + id + '" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">' +
+      '<feImage href="' + mapX + '" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="mx"/>' +
+      '<feImage href="' + LENS_Y + '" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="my"/>' +
+      '<feComposite in="mx" in2="my" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="map"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + scale + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
+  }
   function ensureLiquidFilter() {
     if (!document.body || document.getElementById('jdx-liquid-svg')) return;
-    var ns = 'http://www.w3.org/2000/svg';
     var wrap = document.createElement('div');
-    wrap.innerHTML = '<svg xmlns="' + ns + '" id="jdx-liquid-svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">' +
-      '<filter id="jdx-liquid-filter" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>' +
-      '<feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" result="bent"/>' +
-      '<feGaussianBlur in="bent" stdDeviation="6"/>' +
-      '</filter></svg>';
+    wrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" id="jdx-liquid-svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">' +
+      lensFilter('jdx-lens', LENS_X, 0.1) + lensFilter('jdx-lens-soft', LENS_X, 0.035) + lensFilter('jdx-lens-y', LENS_FLAT, 0.1) + '</svg>';
     document.body.appendChild(wrap.firstChild);
   }
 
+  // Liquid Glass: der Farbhintergrund federt beim Scrollen wie Gelee nach (Stauchen/Versatz je nach
+  // Scrolltempo, danach schwingt er zurück). Nur zwei CSS-Variablen – läuft auf der Grafikkarte.
+  var lgWarp = { last: 0, t: 0, timer: 0 };
+  window.addEventListener('scroll', function () {
+    if (!S.liquid || S.reduceMotion) return;
+    var now = performance.now(), y = window.scrollY, dt = Math.max(16, now - lgWarp.t);
+    var v = lgWarp.t && now - lgWarp.t < 200 ? (y - lgWarp.last) / dt : 0;
+    lgWarp.last = y; lgWarp.t = now;
+    var w = Math.max(-1, Math.min(1, v * 0.5));
+    var r = document.documentElement.style;
+    r.setProperty('--jdx-lg-ty', (-w * 34).toFixed(1) + 'px');
+    r.setProperty('--jdx-lg-sy', (1 + Math.abs(w) * 0.07).toFixed(3));
+    clearTimeout(lgWarp.timer);
+    lgWarp.timer = setTimeout(function () { r.setProperty('--jdx-lg-ty', '0px'); r.setProperty('--jdx-lg-sy', '1'); }, 110);
+  }, { passive: true });
+
+  // Hover „Glanzpunkt“: Lichtfleck folgt der Maus (Position als CSS-Variable je Karte, max. 1× pro Bild)
+  var glare = { ev: null, raf: 0 };
+  document.addEventListener('mousemove', function (e) {
+    if (S.hover !== 'glare') return;
+    glare.ev = e;
+    if (glare.raf) return;
+    glare.raf = requestAnimationFrame(function () {
+      glare.raf = 0;
+      var ev = glare.ev, t = ev && ev.target && ev.target.closest && ev.target.closest('.card');
+      var box = t && t.querySelector('.cardScalable');
+      if (!box) return;
+      var r = box.getBoundingClientRect();
+      box.style.setProperty('--jdx-mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      box.style.setProperty('--jdx-my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }, { passive: true });
+
   // ------------------------------------------------- Theme-Dekor (eigene Ebenen, nur Optik)
-  // Witcher: ziehender Nebel und Glut · Warframe: HUD-Linien · TARDIS: Rundellen-Wand und
-  // Kreisschrift · LCARS: der typische Rahmen aus Ecken und Balken. Hinter dem Inhalt im
-  // Hintergrund-Container, LCARS als Rahmen über der Seite (klickt nichts ab).
-  var FX_NAMES = ['witcher', 'warframe', 'matrix', 'tardis', 'lcars'];
+  // Witcher: ziehender Nebel und Glut · Kintsugi: Goldadern mit wanderndem Schimmer.
+  // Liegt hinter dem Inhalt im Hintergrund-Container.
+  var FX_NAMES = ['witcher', 'kintsugi'];
   function curFx() { return (THEMES[S.theme] || {}).fx || ''; }
   var DECO_HTML = {
     witcher: '<i class="wt-fog wt-fog-a"></i><i class="wt-fog wt-fog-b"></i><i class="wt-embers"></i><i class="wt-embers wt-embers-b"></i>',
-    warframe: '<i class="wf-corner wf-tl"></i><i class="wf-corner wf-tr"></i><i class="wf-corner wf-bl"></i><i class="wf-corner wf-br"></i><i class="wf-rule"></i><i class="wf-sweep"></i>',
-    tardis: '<i class="td-roundels"></i><i class="td-rings"></i><i class="td-rings td-rings-b"></i>',
-    lcars: '<i class="lc-back"></i>' +
-      '<i class="lc-elbow lc-e1"></i><i class="lc-bar lc-b1"><b style="flex:5"></b><b style="flex:1.2"></b><b style="flex:3"></b><b style="flex:.6"></b><b style="flex:2"></b></i>' +
-      '<i class="lc-elbow lc-e2"></i><i class="lc-bar lc-b2"><b style="flex:2"></b><b style="flex:.7"></b><b style="flex:4"></b><b style="flex:1.4"></b><b style="flex:.5"></b></i>' +
-      '<i class="lc-col"><b><span>03-4127</span></b><b><span>47-0915</span></b><b><span>12-6610</span></b><b><span>88-2001</span></b><b><span>05-7734</span></b></i>'
+    kintsugi: '<i class="kt-veins"></i><i class="kt-shine"></i>'
   };
   var DECO = { el: null, fx: '' };
   function ensureDeco() {
     var fx = curFx(), html = DECO_HTML[fx];
-    var host = fx === 'lcars' ? document.body : document.querySelector('.backgroundContainer');
+    var host = document.querySelector('.backgroundContainer');
     if (!html || !host) { if (DECO.el) { DECO.el.remove(); DECO.el = null; } return; }
     if (DECO.el && DECO.fx === fx && DECO.el.parentNode === host) return;
     if (DECO.el) DECO.el.remove();
     DECO.el = el('div', { id: 'jdx-deco', class: 'jdx-deco-' + fx, 'aria-hidden': 'true' });
     DECO.el.innerHTML = html;
     DECO.fx = fx;
-    if (fx === 'lcars') host.appendChild(DECO.el); else host.insertBefore(DECO.el, host.firstChild);
-  }
-
-  // ------------------------------------------------- Matrix: Zeichenregen im Hintergrund
-  // Canvas im Hintergrund-Container (hinter dem Inhalt, unter der Struktur-Ebene). Läuft mit
-  // ~18 Bildern/s und nur, wenn er zu sehen ist: nicht im Player, nicht in verstecktem Fenster.
-  var RAIN = { el: null, ctx: null, drops: [], timer: 0, w: 0, h: 0 };
-  var RAIN_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789Z:.=*+-<>';
-  function rainWanted() {
-    return curFx() === 'matrix' && S.fxAnim && !S.reduceMotion;
-  }
-  function ensureRain() {
-    var host = document.querySelector('.backgroundContainer');
-    if (!rainWanted() || !host) { stopRain(); return; }
-    if (!RAIN.el || RAIN.el.parentNode !== host) {
-      if (RAIN.el) RAIN.el.remove();
-      RAIN.el = el('canvas', { id: 'jdx-rain', 'aria-hidden': 'true' });
-      RAIN.ctx = RAIN.el.getContext('2d');
-      host.insertBefore(RAIN.el, host.firstChild);
-      RAIN.w = 0;
-    }
-    if (!RAIN.timer) RAIN.timer = setInterval(rainFrame, 55);
-  }
-  function stopRain() {
-    if (RAIN.timer) { clearInterval(RAIN.timer); RAIN.timer = 0; }
-    if (RAIN.el) { RAIN.el.remove(); RAIN.el = null; }
-  }
-  function rainFrame() {
-    var c = RAIN.el, ctx = RAIN.ctx;
-    if (!c || document.hidden || !c.parentNode || c.parentNode.classList.contains('backgroundContainer-transparent')) return;
-    var w = window.innerWidth, h = window.innerHeight, size = 16;
-    if (w !== RAIN.w || h !== RAIN.h) {
-      RAIN.w = c.width = w; RAIN.h = c.height = h;
-      RAIN.drops = [];
-      for (var i = 0; i < Math.ceil(w / size); i++) RAIN.drops.push(Math.random() * -h / size);
-      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
-    }
-    ctx.fillStyle = 'rgba(0, 4, 0, 0.09)';
-    ctx.fillRect(0, 0, w, h);
-    ctx.font = size + 'px Consolas, "DejaVu Sans Mono", monospace';
-    for (var k = 0; k < RAIN.drops.length; k++) {
-      var y = RAIN.drops[k];
-      if (y >= 0) {
-        var ch = RAIN_CHARS.charAt(Math.floor(Math.random() * RAIN_CHARS.length));
-        ctx.fillStyle = Math.random() < 0.06 ? '#d8ffe0' : '#00e63a';
-        ctx.fillText(ch, k * size, y * size);
-      }
-      RAIN.drops[k] = (y * size > h && Math.random() > 0.975) ? 0 : y + 1;
-    }
+    host.insertBefore(DECO.el, host.firstChild);
   }
 
   // Titelleiste des Windows-Fensters an das Theme anpassen (Windows 11)
@@ -608,7 +594,13 @@
     if (item.Type === 'Series' && item.ProductionYear) sub += item.Status === 'Continuing' ? ' – heute' : (item.EndDate ? ' – ' + new Date(item.EndDate).getFullYear() : '');
     var play = el('button', { type: 'button', class: 'cardOverlayButton cardOverlayButton-hover paper-icon-button-light cardOverlayFab-primary', title: 'Abspielen' }, [el('span', { class: 'material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover play_arrow', 'aria-hidden': 'true' })]);
     play.addEventListener('click', function (e) { e.stopPropagation(); playItem(item); });
-    var card = el('div', { class: 'card overflowPortraitCard card-hoverable jdx-gcard', 'data-id': item.Id, title: item.Name }, [
+    // data-id/-serverid/-type wie bei Jellyfins eigenen Karten: der Container (emby-itemscontainer)
+    // öffnet damit beim Rechtsklick Jellyfins Kontextmenü (Abspielen, Gesehen, Metadaten bearbeiten …)
+    var card = el('div', {
+      class: 'card overflowPortraitCard card-hoverable jdx-gcard', title: item.Name,
+      'data-id': item.Id, 'data-serverid': item.ServerId || (api() && api().serverId && api().serverId()) || '',
+      'data-type': item.Type, 'data-mediatype': item.MediaType || '', 'data-isfolder': String(!!item.IsFolder)
+    }, [
       el('div', { class: 'cardBox cardBox-bottompadded' }, [
         el('div', { class: 'cardScalable' }, [
           el('div', { class: 'cardPadder cardPadder-overflowPortrait' }),
@@ -622,6 +614,24 @@
     card.addEventListener('click', function () { showDetails(item); });
     return card;
   }
+
+  // Kartencontainer als Jellyfin-Element (is="emby-itemscontainer"): Jellyfin rüstet ihn beim Einfügen
+  // auf und übernimmt Rechtsklick-Menü und Tastaturbefehle wie bei seinen eigenen Rubriken.
+  function itemsBox() {
+    var box = el('div', { class: 'itemsContainer scrollSlider focuscontainer-x', 'data-multiselect': 'false' }, [el('div', { class: 'jdx-genre-placeholder' })]);
+    box.setAttribute('is', 'emby-itemscontainer');
+    return box;
+  }
+  // Rückfall, falls Jellyfin den Container nicht aufgerüstet hat: Rechtsklick öffnet die Detailseite
+  document.addEventListener('contextmenu', function (e) {
+    var card = e.target && e.target.closest && e.target.closest('.jdx-gcard');
+    if (!card) return;
+    var box = card.closest('.itemsContainer');
+    if (box && typeof box.notifyRefreshNeeded === 'function') return; // Jellyfin übernimmt
+    e.preventDefault();
+    var id = card.getAttribute('data-id');
+    if (id) showDetails({ Id: id, ServerId: card.getAttribute('data-serverid') });
+  });
 
   function fillGenreRow(section, g) {
     var a = api(), uid = userId();
@@ -647,7 +657,7 @@
     var serverId = api() && api().serverId && api().serverId();
     var link = el('a', { class: 'sectionTitleTextButton', href: '#/list?genreId=' + encodeURIComponent(g.ids[0]) + '&serverId=' + encodeURIComponent(serverId || '') }, [
       el('h2', { class: 'sectionTitle sectionTitle-cards', text: g.label }), el('span', { class: 'material-icons chevron_right', 'aria-hidden': 'true' })]);
-    var scroller = el('div', { class: 'jdx-genre-scroller emby-scroller' }, [el('div', { class: 'itemsContainer scrollSlider focuscontainer-x' }, [el('div', { class: 'jdx-genre-placeholder' })])]);
+    var scroller = el('div', { class: 'jdx-genre-scroller emby-scroller' }, [itemsBox()]);
     var step = function (dir) { scroller.scrollBy({ left: dir * scroller.clientWidth * 0.85, behavior: 'smooth' }); };
     var section = el('div', { class: 'verticalSection jdx-genre-section', 'data-genre': g.key }, [
       el('div', { class: 'sectionTitleContainer sectionTitleContainer-cards padded-left' }, [link,
@@ -715,6 +725,142 @@
       if (wantBefore && sections && existing.nextElementSibling !== sections) tab.insertBefore(existing, sections);
       if (!wantBefore && tab.lastElementChild !== existing) tab.appendChild(existing);
     }
+  }
+
+  // ======================================================== Top 10 der Woche
+  // Wie bei Netflix: die zehn beliebtesten Filme und Serien, einmal pro Kalenderwoche berechnet und
+  // dann bis zur nächsten Woche unverändert. Grundlage sind die Wiedergaben der letzten 7 Tage aller
+  // Benutzer des Servers (für Administratoren; sonst nur die eigenen). Zu wenige? Dann ergänzen
+  // Titel, die insgesamt am häufigsten gesehen wurden, und zuletzt gut bewertete neuere Titel.
+
+  var TOP = { loading: false, key: '', items: null, el: null };
+  var TOP_STORE = 'jellydrax-top10';
+
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y = t.getUTCFullYear();
+    var w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
+    return { year: y, week: w, key: y + '-W' + (w < 10 ? '0' : '') + w };
+  }
+  function topTypes() { return S.top10.types === 'movies' ? 'Movie' : S.top10.types === 'series' ? 'Series' : 'Movie,Series'; }
+  function topCacheRead() { try { return JSON.parse(localStorage.getItem(TOP_STORE) || 'null'); } catch (e) { return null; } }
+  function topCacheWrite(v) { try { localStorage.setItem(TOP_STORE, JSON.stringify(v)); } catch (e) { /* ohne Speicher: jedes Mal neu */ } }
+
+  function computeTop10(a, uid) {
+    var cutoff = Date.now() - 7 * 86400000;
+    var wantMovies = S.top10.types !== 'series', wantSeries = S.top10.types !== 'movies';
+    var users = a.getUsers ? a.getUsers().then(function (list) {
+      return (list || []).filter(function (u) { return !(u.Policy && u.Policy.IsDisabled); }).map(function (u) { return u.Id; });
+    }).catch(function () { return [uid]; }) : Promise.resolve([uid]);
+    return users.then(function (ids) {
+      if (!ids.length) ids = [uid];
+      return Promise.all(ids.map(function (id) {
+        return a.getItems(id, {
+          Recursive: true, IncludeItemTypes: 'Movie,Episode', SortBy: 'DatePlayed', SortOrder: 'Descending',
+          Filters: 'IsPlayed', Limit: 400, EnableUserData: true, EnableImages: false, EnableTotalRecordCount: false
+        }).then(function (r) { return (r && r.Items) || []; }).catch(function () { return []; });
+      }));
+    }).then(function (perUser) {
+      var score = {};
+      perUser.forEach(function (items) {
+        var seen = {};
+        items.forEach(function (it) {
+          var key = it.Type === 'Episode' ? it.SeriesId : it.Id;
+          if (!key || (it.Type === 'Episode' ? !wantSeries : !wantMovies)) return;
+          var t = it.UserData && it.UserData.LastPlayedDate ? Date.parse(it.UserData.LastPlayedDate) : 0;
+          var recent = t >= cutoff;
+          var s = score[key] || (score[key] = { id: key, week: 0, all: 0, last: 0 });
+          if (!seen[key]) { seen[key] = 1; if (recent) s.week += 1; s.all += 1; }
+          else if (recent && seen[key] < 5) { seen[key]++; s.week += 0.2; }   // weitere Folgen derselben Serie
+          if (t > s.last) s.last = t;
+        });
+      });
+      return Object.keys(score).map(function (k) { return score[k]; }).sort(function (x, y) {
+        return (y.week - x.week) || (y.all - x.all) || (y.last - x.last);
+      }).map(function (s) { return s.id; });
+    }).then(function (ranked) {
+      if (ranked.length >= 16) return ranked;
+      // auffüllen: gut bewertete Titel der letzten Jahre
+      var since = new Date(); since.setFullYear(since.getFullYear() - 4);
+      return a.getItems(uid, {
+        Recursive: true, IncludeItemTypes: topTypes(), SortBy: 'CommunityRating,DateCreated', SortOrder: 'Descending',
+        MinPremiereDate: since.toISOString(), Limit: 30, EnableImages: false, EnableTotalRecordCount: false
+      }).then(function (r) {
+        ((r && r.Items) || []).forEach(function (it) { if (ranked.indexOf(it.Id) < 0) ranked.push(it.Id); });
+        return ranked;
+      }).catch(function () { return ranked; });
+    });
+  }
+
+  function loadTop10() {
+    var a = api(), uid = userId();
+    var wk = isoWeek(new Date()).key, types = S.top10.types;
+    var cache = topCacheRead();
+    var ids = cache && cache.week === wk && cache.user === uid && cache.types === types ? Promise.resolve(cache.ids)
+      : computeTop10(a, uid).then(function (list) {
+        list = list.slice(0, 24);
+        topCacheWrite({ week: wk, user: uid, types: types, ids: list });
+        return list;
+      });
+    return ids.then(function (list) {
+      if (!list.length) return [];
+      return a.getItems(uid, {
+        Ids: list.join(','), Fields: 'PrimaryImageAspectRatio,ProductionYear,EndDate,Status',
+        EnableImageTypes: 'Primary', ImageTypeLimit: 1, EnableUserData: true
+      }).then(function (r) {
+        var byId = {};
+        ((r && r.Items) || []).forEach(function (it) { byId[it.Id] = it; });
+        return list.map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 10);
+      });
+    });
+  }
+
+  function topSection(items) {
+    var wk = isoWeek(new Date());
+    var label = S.top10.types === 'movies' ? 'Filme' : S.top10.types === 'series' ? 'Serien' : 'Filme und Serien';
+    var box = itemsBox();
+    box.textContent = '';
+    items.forEach(function (it, i) {
+      var card = genreCard(it);
+      card.classList.add('jdx-tcard');
+      card.insertBefore(el('span', { class: 'jdx-top-num' + (i === 9 ? ' is-ten' : ''), 'aria-hidden': 'true', text: String(i + 1) }), card.firstChild);
+      box.appendChild(card);
+    });
+    var scroller = el('div', { class: 'jdx-genre-scroller emby-scroller' }, [box]);
+    var step = function (dir) { scroller.scrollBy({ left: dir * scroller.clientWidth * 0.85, behavior: 'smooth' }); };
+    return el('div', { id: 'jdx-top10', class: 'verticalSection jdx-genre-section jdx-top10' }, [
+      el('div', { class: 'sectionTitleContainer sectionTitleContainer-cards padded-left' }, [
+        el('h2', { class: 'sectionTitle sectionTitle-cards' }, ['Top 10 diese Woche']),
+        el('span', { class: 'jdx-top-sub', text: label + ' · KW ' + wk.week }),
+        el('div', { class: 'jdx-genre-arrows' }, [
+          el('button', { type: 'button', title: 'Zurück', onclick: function () { step(-1); } }, [icon('chevron_left')]),
+          el('button', { type: 'button', title: 'Weiter', onclick: function () { step(1); } }, [icon('chevron_right')])])]),
+      scroller
+    ]);
+  }
+
+  function refreshTop10() {
+    var tab = homeTab(), uid = userId();
+    var existing = document.getElementById('jdx-top10');
+    if (!S.top10.enabled || !uid || !api()) { if (existing) existing.remove(); TOP.key = ''; return; }
+    if (!tab) return;
+    var key = [uid, S.top10.types, isoWeek(new Date()).key].join('|');
+    if (key !== TOP.key) {
+      if (TOP.loading) return;
+      TOP.loading = true;
+      TOP.key = key;
+      loadTop10().then(function (items) { TOP.items = items; }).catch(function (e) { console.warn('[JellyDrax] Top 10', e); TOP.items = []; })
+        .then(function () { TOP.loading = false; if (existing) existing.remove(); TOP.el = null; });
+      return;
+    }
+    if (!TOP.items || !TOP.items.length) return;
+    if (!TOP.el) TOP.el = topSection(TOP.items);
+    // direkt unter der Media Bar, vor Jellyfins Rubriken
+    var sections = tab.querySelector('.sections');
+    if (sections) { if (TOP.el.nextElementSibling !== sections || TOP.el.parentNode !== tab) tab.insertBefore(TOP.el, sections); }
+    else if (TOP.el.parentNode !== tab) tab.appendChild(TOP.el);
   }
 
   // ======================================================== Player-Steuerleiste
@@ -1226,7 +1372,7 @@
   function updatePull() {
     if (!MB.el) return;
     MB.el.style.marginTop = '';
-    if (PULL_STYLES.indexOf(S.mediaBar.style) < 0 || !MB.visible || curFx() === 'lcars') return;
+    if (PULL_STYLES.indexOf(S.mediaBar.style) < 0 || !MB.visible) return;
     var top = MB.el.getBoundingClientRect().top + window.scrollY;
     if (top > 0 && top < 400) MB.el.style.marginTop = (-top) + 'px';
   }
@@ -1734,7 +1880,7 @@
   var MB_STYLES = [
     ['cinema', 'Kino', 'Volle Breite, Text links, reicht bis unter die Kopfleiste'],
     ['card', 'Karte', 'Abgerundete Karte, Text unten links, Pfeile als Pillen unten rechts'],
-    ['banner', 'Bannern', 'Banner mit seitlich angeschnittenen Nachbarn, Anzeige darunter'],
+    ['banner', 'Banner', 'Banner mit seitlich angeschnittenen Nachbarn, Anzeige darunter'],
     ['split', 'Geteilt', 'Text auf Farbfläche links, Bild rechts'],
     ['spotlight', 'Spotlight', 'Volle Breite, Text rechts'],
     ['diagonal', 'Diagonal', 'Farbfläche mit schrägem Bildanschnitt'],
@@ -1751,16 +1897,16 @@
   var SOURCES = [['random', 'Zufällig'], ['latest', 'Neu hinzugefügt'], ['released', 'Neueste Veröffentlichungen'], ['toprated', 'Am besten bewertet'], ['unwatched', 'Noch nicht gesehen'], ['favorites', 'Favoriten']];
   var TRAILERS = [['off', 'Aus'], ['local', 'Nur lokale Trailer'], ['all', 'Lokale + YouTube-Trailer']];
   var HOVERS = [
-    ['elegant', 'Elegant', 'Leicht vergrößern mit hellem Rahmen (wie ElegantFin)'],
+    ['diagonal', 'Diagonal', 'Karte rückt dezent schräg nach oben, das Bild gleitet gegenläufig, feiner Lichtschimmer'],
     ['lift', 'Anheben', 'Karte schwebt nach oben'],
-    ['zoom', 'Bild-Zoom', 'Bild zoomt im Rahmen'],
     ['shine', 'Lichtreflex', 'Glanzstreifen läuft über das Bild'],
+    ['glare', 'Glanzpunkt', 'Weicher Lichtfleck folgt der Maus über das Bild'],
     ['glitch', 'Glitch', 'Kurzer RGB-Glitch mit Streifen und Scanlines wie in Cyberpunk 2077'],
     ['none', 'Keine', 'Keine Hover-Animation']
   ];
   var PAGE_ANIMS = [['rise', 'Von unten einblenden'], ['fade', 'Einblenden'], ['scale', 'Heranzoomen'], ['slide', 'Seitlich hereingleiten'], ['none', 'Keine']];
   var BG_STYLES = [['theme', 'Theme-eigener Hintergrund'], ['glow', 'Sanfter Farbschein'], ['gradient', 'Farbverlauf'], ['solid', 'Einfarbig']];
-  var FONT_OPTS = [['segoe', 'Segoe UI (Windows)'], ['bahnschrift', 'Bahnschrift'], ['noto', 'Noto Sans (Jellyfin)'], ['serif', 'Georgia (Serifen)'], ['mono', 'Monospace (Terminal)'], ['condensed', 'Schmal (Condensed)'], ['lcars', 'Antonio (LCARS)']];
+  var FONT_OPTS = [['segoe', 'Segoe UI (Windows)'], ['bahnschrift', 'Bahnschrift'], ['noto', 'Noto Sans (Jellyfin)'], ['serif', 'Georgia (Serifen)'], ['mono', 'Monospace (Terminal)'], ['condensed', 'Schmal (Condensed)']];
 
   var activeTab = 'design';
   var needsReload = false;
@@ -1977,7 +2123,7 @@
       add(colorGrid());
       add(el('h3', { text: 'Darstellung' }));
       add(row('Hintergrund', 'Keine Bilder aus der Mediathek – nur Farbe', selectCtl('bgStyle', BG_STYLES)));
-      add(row('Animierter Theme-Hintergrund', 'Z. B. der Zeichenregen im Matrix-Design (ruht im Player und bei „Animationen reduzieren“)', toggleCtl('fxAnim')));
+      add(row('Animierter Theme-Hintergrund', 'Z. B. Nebel und Glut bei The Witcher 3, schimmerndes Gold bei Kintsugi (ruht im Player und bei „Animationen reduzieren“)', toggleCtl('fxAnim')));
       add(row('Struktur', 'Feine Oberfläche für den Hintergrund – sehr dezent', selectCtl('texture', [['none', 'Keine (glatt)'], ['grain', 'Körnung (fein)'], ['film', 'Körnung (Film)'], ['dots', 'Punktraster'], ['lines', 'Feine Linien'], ['canvas', 'Leinen'], ['scan', 'Scanlines'], ['grid', 'Feines Raster'], ['vignette', 'Vignette (Ränder dunkler)']])));
       add(row('Stärke der Struktur', null, rangeCtl('textureStrength', 5, 100, 5, function (v) { return v + ' %'; })));
       add(row('Eckenradius', 'Karten, Schaltflächen und Dialoge', rangeCtl('radius', 0, 24, 1, px)));
@@ -1996,7 +2142,7 @@
       add(row('Höhe', 'Gilt nicht für „Kompakt“', selectCtl('mediaBar.height', HEIGHTS)));
       add(row('Indikator', null, selectCtl('mediaBar.indicator', INDICATORS)));
       add(el('h3', { text: 'Animation' }));
-      add(row('Übergang', 'Wie die Bilder wechseln (bei „Bannern“ gleiten die Banner immer seitlich)', selectCtl('mediaBar.animation', MB_ANIMS)));
+      add(row('Übergang', 'Wie die Bilder wechseln (bei „Banner“ gleiten die Banner immer seitlich)', selectCtl('mediaBar.animation', MB_ANIMS)));
       add(row('Kamerafahrt (Ken Burns)', 'Langsamer Zoom und Schwenk über das Bild – lässt sich mit jedem Übergang kombinieren', toggleCtl('mediaBar.kenburns')));
       add(row('Übergangsdauer', 'Wie lange ein Wechsel dauert (größer = langsamer)', rangeCtl('mediaBar.transition', 0.3, 3, 0.1, function (v) { return v.toFixed(1) + ' s'; })));
       add(row('Text-Animation', 'Wie Titel, Infos und Buttons erscheinen', selectCtl('mediaBar.text', TEXT_ANIMS)));
@@ -2031,6 +2177,7 @@
       add(row('SyncPlay und Cast oben im Player ausblenden', 'Die beiden Symbole oben rechts im Player', toggleCtl('player.hideTopActions')));
       add(row('Größe der Steuerleiste', 'Kompakt nimmt weniger vom Bild ein: kleinere Buttons, schmalere Leiste', selectCtl('player.size', [['compact', 'Kompakt'], ['normal', 'Normal']])));
       add(row('Steuerung ausblenden nach', 'Wie lange nach der letzten Mausbewegung die Bedienelemente sichtbar bleiben (Jellyfin selbst: 3 Sekunden)', selectCtl('player.hideDelay', [['2', '2 Sekunden'], ['3', '3 Sekunden (Jellyfin)'], ['5', '5 Sekunden']])));
+      add(row('Steuerleiste als Glas', 'Die Bedienelemente schweben auf einer abgerundeten Glasfläche über dem Bild (bei Liquid Glass mit Lichtbrechung)', toggleCtl('player.glass')));
       add(row('Medien-Buttons mittig', 'Wiedergabe, Spulen und Titelwechsel in der Mitte der Leiste; bei zu wenig Platz (schmales Fenster, viele Plugin-Buttons) automatisch wie bisher links', toggleCtl('player.centerControls')));
       add(row('Episodenliste (Plugin) anpassen', 'Das Fenster des Plugins „In-Player Episode Preview“ als Panel rechts im Player, im Design des Themes', toggleCtl('player.episodePanel')));
     } else if (activeTab === 'updates') {
@@ -2071,6 +2218,9 @@
       add(row('Titel der ersten Rubrik ausblenden', 'z. B. „Meine Medien“', toggleCtl('hideFirstTitle')));
       add(row('Media Bar eines Server-Plugins ausblenden', 'Verhindert doppelte Media Bars', toggleCtl('hidePluginBar')));
       add(row('Scrollleiste ausblenden', 'Scrollen per Mausrad und Touchpad bleibt möglich', toggleCtl('hideScrollbar')));
+      add(el('h3', { text: 'Top 10 der Woche' }));
+      add(row('Top 10 anzeigen', 'Die zehn beliebtesten Titel wie bei Netflix – berechnet aus den Wiedergaben der letzten 7 Tage aller Benutzer (als Administrator, sonst nur deine) und jede Kalenderwoche neu', toggleCtl('top10.enabled')));
+      add(row('Medientypen', null, selectCtl('top10.types', [['both', 'Filme und Serien'], ['movies', 'Nur Filme'], ['series', 'Nur Serien']])));
       add(el('h3', { text: 'Genre-Rubriken' }));
       add(row('Genre-Rubriken anzeigen', 'Reihen wie Action, Komödie oder Science-Fiction – jedes Genre nur einmal, auch wenn es in der Mediathek unterschiedlich heißt (z. B. „Comedy“ und „Komödie“)', toggleCtl('genres.enabled')));
       add(row('Position', null, selectCtl('genres.position', [['after', 'Nach den Jellyfin-Rubriken'], ['before', 'Vor den Jellyfin-Rubriken']])));
@@ -2257,6 +2407,7 @@
     if (S.liquid) ensureLiquidFilter();
     refreshMediaBar(false);
     refreshGenres(false);
+    refreshTop10();
     ensureDetailRatings();
     updateNavState();
     updateNavCenter();
