@@ -62,8 +62,8 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 - **Animationen** – Hover über Poster/Medienfelder: **Diagonal** (Karte rückt dezent schräg, Bild gleitet gegenläufig), Anheben,
   Lichtreflex, **Glanzpunkt** (Lichtfleck folgt der Maus), **Glitch** (kurzer RGB-Versatz wie in Cyberpunk 2077), keine – mit Live-Vorschau. Seitenwechsel-Animation und
   Geschwindigkeit aller Animationen, Schalter „Animationen reduzieren“ (unabhängig von der Windows-Einstellung).
-- **Startseite** – **Top 10 der Woche** (die beliebtesten Filme und Serien wie bei Netflix, aus den Wiedergaben
-  aller Benutzer der letzten 7 Tage, jede Kalenderwoche neu), Genre-Rubriken mit Jellyfins Rechtsklick-Menü (Action, Komödie, Science-Fiction …; gleiche Genres in verschiedenen
+- **Startseite** – **Top 10 Filme** und **Top 10 Serien der Woche** (wie bei Netflix, aus den Wiedergaben aller
+  Benutzer der letzten 7 Tage, jede Kalenderwoche neu; unter Jellyfins Rubriken, über den Genre-Rubriken), Genre-Rubriken mit Jellyfins Rechtsklick-Menü (Action, Komödie, Science-Fiction …; gleiche Genres in verschiedenen
   Schreibweisen/Sprachen werden zusammengefasst), Scrollleiste ausblenden, Hintergrundbilder aus der Mediathek (Standard: aus), Banner auf Film-/Serienseiten
   (Farbverlauf oder Bild), Rubriken-Reihe zentrieren,
   Titel der ersten Rubrik („Meine Medien“) ausblenden, Plugin-Media-Bar ausblenden (inkl. des Platzes, den das Plugin auf der Startseite reserviert, und seiner Trailer).
@@ -71,11 +71,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 
 ## Installation
 
-**Installer:** `JellyDrax-Setup-2.15.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
+**Installer:** `JellyDrax-Setup-2.16.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
 `%LOCALAPPDATA%\Programs\JellyDrax`, legt einen **Startmenü-Eintrag** an (optional Desktop-Verknüpfung) und
 erscheint unter *Einstellungen → Apps → Installierte Apps*. Eine vorhandene Installation von
 „Jellyfin Desktop“ wird ersetzt – Server, Anmeldung und Fensterposition werden übernommen.
-Stille Installation: `JellyDrax-Setup-2.15.0.exe /S`.
+Stille Installation: `JellyDrax-Setup-2.16.0.exe /S`.
 
 **Ohne Installation:** `JellyDrax.exe` direkt ausführen (kein .NET nötig).
 
@@ -166,7 +166,7 @@ Server, sofern nicht `--enable-vaapi` und ein passender VA-API-Treiber die Hardw
 
 ```
 dotnet publish src/JellyDrax -c Release -o dist
-makensis -DVERSION=2.15.0 installer/JellyDrax.nsi
+makensis -DVERSION=2.16.0 installer/JellyDrax.nsi
 ```
 
 Benötigt das .NET 8 SDK und für den Installer [NSIS](https://nsis.sourceforge.io).

@@ -96,7 +96,8 @@
     },
     top10: {
       enabled: true,
-      types: 'both'
+      movies: true,
+      series: true
     },
     hideFirstTitle: true,
     centerLibraries: true,
@@ -234,6 +235,11 @@
     var hovers = { tilt: 'diagonal', glow: 'diagonal', elegant: 'diagonal', zoom: 'lift' };
     if (hovers[st.hover]) st.hover = hovers[st.hover];
     if (st.font === 'lcars') st.font = 'condensed';
+    if (st.top10 && st.top10.types) {   // bis 2.15: eine gemeinsame Liste
+      st.top10.movies = st.top10.types !== 'series';
+      st.top10.series = st.top10.types !== 'movies';
+      delete st.top10.types;
+    }
     return st;
   }
 
@@ -744,13 +750,12 @@
     var w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
     return { year: y, week: w, key: y + '-W' + (w < 10 ? '0' : '') + w };
   }
-  function topTypes() { return S.top10.types === 'movies' ? 'Movie' : S.top10.types === 'series' ? 'Series' : 'Movie,Series'; }
   function topCacheRead() { try { return JSON.parse(localStorage.getItem(TOP_STORE) || 'null'); } catch (e) { return null; } }
   function topCacheWrite(v) { try { localStorage.setItem(TOP_STORE, JSON.stringify(v)); } catch (e) { /* ohne Speicher: jedes Mal neu */ } }
 
+  // Rangliste je Typ: { Movie: [ids], Series: [ids] }
   function computeTop10(a, uid) {
     var cutoff = Date.now() - 7 * 86400000;
-    var wantMovies = S.top10.types !== 'series', wantSeries = S.top10.types !== 'movies';
     var users = a.getUsers ? a.getUsers().then(function (list) {
       return (list || []).filter(function (u) { return !(u.Policy && u.Policy.IsDisabled); }).map(function (u) { return u.Id; });
     }).catch(function () { return [uid]; }) : Promise.resolve([uid]);
@@ -767,73 +772,76 @@
       perUser.forEach(function (items) {
         var seen = {};
         items.forEach(function (it) {
-          var key = it.Type === 'Episode' ? it.SeriesId : it.Id;
-          if (!key || (it.Type === 'Episode' ? !wantSeries : !wantMovies)) return;
+          var series = it.Type === 'Episode', key = series ? it.SeriesId : it.Id;
+          if (!key) return;
           var t = it.UserData && it.UserData.LastPlayedDate ? Date.parse(it.UserData.LastPlayedDate) : 0;
           var recent = t >= cutoff;
-          var s = score[key] || (score[key] = { id: key, week: 0, all: 0, last: 0 });
+          var s = score[key] || (score[key] = { id: key, type: series ? 'Series' : 'Movie', week: 0, all: 0, last: 0 });
           if (!seen[key]) { seen[key] = 1; if (recent) s.week += 1; s.all += 1; }
           else if (recent && seen[key] < 5) { seen[key]++; s.week += 0.2; }   // weitere Folgen derselben Serie
           if (t > s.last) s.last = t;
         });
       });
-      return Object.keys(score).map(function (k) { return score[k]; }).sort(function (x, y) {
+      var ranked = Object.keys(score).map(function (k) { return score[k]; }).sort(function (x, y) {
         return (y.week - x.week) || (y.all - x.all) || (y.last - x.last);
-      }).map(function (s) { return s.id; });
-    }).then(function (ranked) {
-      if (ranked.length >= 16) return ranked;
-      // auffüllen: gut bewertete Titel der letzten Jahre
+      });
+      var out = { Movie: [], Series: [] };
+      ranked.forEach(function (s) { out[s.type].push(s.id); });
+      // zu wenige? mit gut bewerteten Titeln der letzten Jahre auffüllen
       var since = new Date(); since.setFullYear(since.getFullYear() - 4);
-      return a.getItems(uid, {
-        Recursive: true, IncludeItemTypes: topTypes(), SortBy: 'CommunityRating,DateCreated', SortOrder: 'Descending',
-        MinPremiereDate: since.toISOString(), Limit: 30, EnableImages: false, EnableTotalRecordCount: false
-      }).then(function (r) {
-        ((r && r.Items) || []).forEach(function (it) { if (ranked.indexOf(it.Id) < 0) ranked.push(it.Id); });
-        return ranked;
-      }).catch(function () { return ranked; });
+      return Promise.all(['Movie', 'Series'].map(function (type) {
+        if (out[type].length >= 16) return null;
+        return a.getItems(uid, {
+          Recursive: true, IncludeItemTypes: type, SortBy: 'CommunityRating,DateCreated', SortOrder: 'Descending',
+          MinPremiereDate: since.toISOString(), Limit: 30, EnableImages: false, EnableTotalRecordCount: false
+        }).then(function (r) {
+          ((r && r.Items) || []).forEach(function (it) { if (out[type].indexOf(it.Id) < 0) out[type].push(it.Id); });
+        }).catch(function () {});
+      })).then(function () { return out; });
     });
   }
 
   function loadTop10() {
-    var a = api(), uid = userId();
-    var wk = isoWeek(new Date()).key, types = S.top10.types;
+    var a = api(), uid = userId(), wk = isoWeek(new Date()).key;
     var cache = topCacheRead();
-    var ids = cache && cache.week === wk && cache.user === uid && cache.types === types ? Promise.resolve(cache.ids)
-      : computeTop10(a, uid).then(function (list) {
-        list = list.slice(0, 24);
-        topCacheWrite({ week: wk, user: uid, types: types, ids: list });
-        return list;
+    var lists = cache && cache.week === wk && cache.user === uid && cache.Movie && cache.Series ? Promise.resolve(cache)
+      : computeTop10(a, uid).then(function (out) {
+        var c = { week: wk, user: uid, Movie: out.Movie.slice(0, 24), Series: out.Series.slice(0, 24) };
+        topCacheWrite(c);
+        return c;
       });
-    return ids.then(function (list) {
-      if (!list.length) return [];
+    return lists.then(function (c) {
+      var all = c.Movie.concat(c.Series);
+      if (!all.length) return { Movie: [], Series: [] };
       return a.getItems(uid, {
-        Ids: list.join(','), Fields: 'PrimaryImageAspectRatio,ProductionYear,EndDate,Status',
+        Ids: all.join(','), Fields: 'PrimaryImageAspectRatio,ProductionYear,EndDate,Status',
         EnableImageTypes: 'Primary', ImageTypeLimit: 1, EnableUserData: true
       }).then(function (r) {
         var byId = {};
         ((r && r.Items) || []).forEach(function (it) { byId[it.Id] = it; });
-        return list.map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 10);
+        var pick = function (ids) { return ids.map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 10); };
+        return { Movie: pick(c.Movie), Series: pick(c.Series) };
       });
     });
   }
 
-  function topSection(items) {
+  // Ziffer als eigenes Element NEBEN der Karte – Jellyfin schneidet alles ab, was über eine Karte hinausragt
+  function topSection(items, type) {
     var wk = isoWeek(new Date());
-    var label = S.top10.types === 'movies' ? 'Filme' : S.top10.types === 'series' ? 'Serien' : 'Filme und Serien';
     var box = itemsBox();
     box.textContent = '';
     items.forEach(function (it, i) {
       var card = genreCard(it);
       card.classList.add('jdx-tcard');
-      card.insertBefore(el('span', { class: 'jdx-top-num' + (i === 9 ? ' is-ten' : ''), 'aria-hidden': 'true', text: String(i + 1) }), card.firstChild);
-      box.appendChild(card);
+      box.appendChild(el('div', { class: 'jdx-top-item' + (i === 9 ? ' is-ten' : '') }, [
+        el('span', { class: 'jdx-top-num', 'aria-hidden': 'true', text: String(i + 1) }), card]));
     });
     var scroller = el('div', { class: 'jdx-genre-scroller emby-scroller' }, [box]);
     var step = function (dir) { scroller.scrollBy({ left: dir * scroller.clientWidth * 0.85, behavior: 'smooth' }); };
-    return el('div', { id: 'jdx-top10', class: 'verticalSection jdx-genre-section jdx-top10' }, [
+    return el('div', { class: 'verticalSection jdx-genre-section jdx-top10', 'data-type': type }, [
       el('div', { class: 'sectionTitleContainer sectionTitleContainer-cards padded-left' }, [
-        el('h2', { class: 'sectionTitle sectionTitle-cards' }, ['Top 10 diese Woche']),
-        el('span', { class: 'jdx-top-sub', text: label + ' · KW ' + wk.week }),
+        el('h2', { class: 'sectionTitle sectionTitle-cards' }, [type === 'Movie' ? 'Top 10 Filme diese Woche' : 'Top 10 Serien diese Woche']),
+        el('span', { class: 'jdx-top-sub', text: 'KW ' + wk.week }),
         el('div', { class: 'jdx-genre-arrows' }, [
           el('button', { type: 'button', title: 'Zurück', onclick: function () { step(-1); } }, [icon('chevron_left')]),
           el('button', { type: 'button', title: 'Weiter', onclick: function () { step(1); } }, [icon('chevron_right')])])]),
@@ -843,24 +851,33 @@
 
   function refreshTop10() {
     var tab = homeTab(), uid = userId();
-    var existing = document.getElementById('jdx-top10');
-    if (!S.top10.enabled || !uid || !api()) { if (existing) existing.remove(); TOP.key = ''; return; }
+    var on = S.top10.enabled && (S.top10.movies || S.top10.series);
+    if (!on || !uid || !api()) { if (TOP.el) TOP.el.remove(); TOP.el = null; TOP.key = ''; return; }
     if (!tab) return;
-    var key = [uid, S.top10.types, isoWeek(new Date()).key].join('|');
+    var key = [uid, isoWeek(new Date()).key].join('|');
     if (key !== TOP.key) {
       if (TOP.loading) return;
       TOP.loading = true;
       TOP.key = key;
-      loadTop10().then(function (items) { TOP.items = items; }).catch(function (e) { console.warn('[JellyDrax] Top 10', e); TOP.items = []; })
-        .then(function () { TOP.loading = false; if (existing) existing.remove(); TOP.el = null; });
+      loadTop10().then(function (r) { TOP.items = r; }).catch(function (e) { console.warn('[JellyDrax] Top 10', e); TOP.items = null; })
+        .then(function () { TOP.loading = false; if (TOP.el) TOP.el.remove(); TOP.el = null; });
       return;
     }
-    if (!TOP.items || !TOP.items.length) return;
-    if (!TOP.el) TOP.el = topSection(TOP.items);
-    // direkt unter der Media Bar, vor Jellyfins Rubriken
-    var sections = tab.querySelector('.sections');
-    if (sections) { if (TOP.el.nextElementSibling !== sections || TOP.el.parentNode !== tab) tab.insertBefore(TOP.el, sections); }
-    else if (TOP.el.parentNode !== tab) tab.appendChild(TOP.el);
+    if (!TOP.items) return;
+    var want = (S.top10.movies ? 'M' : '') + (S.top10.series ? 'S' : '');
+    if (TOP.el && TOP.el.getAttribute('data-show') !== want) { TOP.el.remove(); TOP.el = null; }
+    if (!TOP.el) {
+      TOP.el = el('div', { id: 'jdx-top10', 'data-show': want });
+      if (S.top10.movies && TOP.items.Movie.length) TOP.el.appendChild(topSection(TOP.items.Movie, 'Movie'));
+      if (S.top10.series && TOP.items.Series.length) TOP.el.appendChild(topSection(TOP.items.Series, 'Series'));
+    }
+    // unter Jellyfins Rubriken, über den Genre-Rubriken
+    var sections = tab.querySelector('.sections'), genres = document.getElementById('jdx-genres');
+    if (sections && sections.parentNode === tab) {
+      if (sections.nextElementSibling !== TOP.el) tab.insertBefore(TOP.el, sections.nextSibling);
+    } else if (genres && genres.parentNode === tab) {
+      if (genres.previousElementSibling !== TOP.el) tab.insertBefore(TOP.el, genres);
+    } else if (TOP.el.parentNode !== tab) tab.appendChild(TOP.el);
   }
 
   // ======================================================== Player-Steuerleiste
@@ -2219,8 +2236,9 @@
       add(row('Media Bar eines Server-Plugins ausblenden', 'Verhindert doppelte Media Bars', toggleCtl('hidePluginBar')));
       add(row('Scrollleiste ausblenden', 'Scrollen per Mausrad und Touchpad bleibt möglich', toggleCtl('hideScrollbar')));
       add(el('h3', { text: 'Top 10 der Woche' }));
-      add(row('Top 10 anzeigen', 'Die zehn beliebtesten Titel wie bei Netflix – berechnet aus den Wiedergaben der letzten 7 Tage aller Benutzer (als Administrator, sonst nur deine) und jede Kalenderwoche neu', toggleCtl('top10.enabled')));
-      add(row('Medientypen', null, selectCtl('top10.types', [['both', 'Filme und Serien'], ['movies', 'Nur Filme'], ['series', 'Nur Serien']])));
+      add(row('Top 10 anzeigen', 'Die zehn beliebtesten Titel wie bei Netflix – berechnet aus den Wiedergaben der letzten 7 Tage aller Benutzer (als Administrator, sonst nur deine) und jede Kalenderwoche neu. Erscheint unter Jellyfins Rubriken, über den Genre-Rubriken.', toggleCtl('top10.enabled')));
+      add(row('Top 10 Filme', null, toggleCtl('top10.movies')));
+      add(row('Top 10 Serien', null, toggleCtl('top10.series')));
       add(el('h3', { text: 'Genre-Rubriken' }));
       add(row('Genre-Rubriken anzeigen', 'Reihen wie Action, Komödie oder Science-Fiction – jedes Genre nur einmal, auch wenn es in der Mediathek unterschiedlich heißt (z. B. „Comedy“ und „Komödie“)', toggleCtl('genres.enabled')));
       add(row('Position', null, selectCtl('genres.position', [['after', 'Nach den Jellyfin-Rubriken'], ['before', 'Vor den Jellyfin-Rubriken']])));
