@@ -1028,6 +1028,12 @@
     });
   }
 
+  var winObserver = null, winObserved = null;
+  function keepWinCtlLast(target) {
+    var mine = target && target.querySelector(':scope > .jdx-winctl');
+    if (mine && mine !== target.lastElementChild) { target.appendChild(mine); updateNavCenter(); }
+  }
+
   function ensureWindowControls() {
     var on = winActive();
     document.documentElement.classList.toggle('jdx-frameless', on);
@@ -1050,6 +1056,16 @@
     if (target) {
       if (float) float.remove();
       if (!placed) target.appendChild(buildWinControls());
+      // Jellyfin (React) hängt Elemente, die erst später erscheinen – z. B. den Benutzer-Button nach
+      // dem Laden der Anmeldung –, hinter unsere Fenster-Buttons. Diese müssen immer ganz rechts stehen,
+      // sonst zerfällt die rechte Insel und die Navigation rückt aus der Mitte.
+      keepWinCtlLast(target);
+      if (window.MutationObserver && winObserved !== target) {
+        if (winObserver) winObserver.disconnect();
+        winObserver = new MutationObserver(function () { keepWinCtlLast(winObserved); });
+        winObserver.observe(target, { childList: true });
+        winObserved = target;
+      }
     } else if (!float && document.body) {
       float = el('div', { id: 'jdx-winctl-float' }, [buildWinControls()]);
       document.body.appendChild(float);
