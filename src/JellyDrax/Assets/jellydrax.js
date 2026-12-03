@@ -72,6 +72,7 @@
     navPills: true,
     navCenter: true,
     headerIslands: true,
+    headingOrnament: true,
     fxAnim: true,
     hideCastSync: true,
     texture: 'grain',
@@ -375,6 +376,7 @@
     r.classList.toggle('jdx-navpills', !!S.navPills);
     r.classList.toggle('jdx-hide-castsync', !!S.hideCastSync);
     r.classList.toggle('jdx-islands', !!S.headerIslands);
+    r.classList.toggle('jdx-ornament', !!S.headingOrnament);
     if (!S.navPills || !S.navCenter) r.classList.remove('jdx-nav-center');
     r.classList.toggle('jdx-cyber', !!(THEMES[S.theme] && THEMES[S.theme].cyber));
     var fx = (THEMES[S.theme] && THEMES[S.theme].fx) || '';
@@ -787,26 +789,35 @@
       });
       var out = { Movie: [], Series: [] };
       ranked.forEach(function (s) { out[s.type].push(s.id); });
-      // zu wenige? mit gut bewerteten Titeln der letzten Jahre auffüllen
+      // Zu wenige? Stufenweise auffüllen, bis jede Liste genug Titel hat: gut bewertete Titel der
+      // letzten Jahre, dann gut bewertete insgesamt, zuletzt die neu hinzugefügten. (Serien haben oft
+      // kein aktuelles Premierendatum oder keine Bewertung – ohne die weiteren Stufen blieb die
+      // Serien-Liste leer.)
       var since = new Date(); since.setFullYear(since.getFullYear() - 4);
-      return Promise.all(['Movie', 'Series'].map(function (type) {
-        if (out[type].length >= 16) return null;
-        return a.getItems(uid, {
-          Recursive: true, IncludeItemTypes: type, SortBy: 'CommunityRating,DateCreated', SortOrder: 'Descending',
-          MinPremiereDate: since.toISOString(), Limit: 30, EnableImages: false, EnableTotalRecordCount: false
-        }).then(function (r) {
+      var steps = [
+        { SortBy: 'CommunityRating,DateCreated', MinPremiereDate: since.toISOString() },
+        { SortBy: 'CommunityRating,DateCreated' },
+        { SortBy: 'DateCreated' }
+      ];
+      function fill(type, i) {
+        if (out[type].length >= 16 || i >= steps.length) return Promise.resolve();
+        var q = { Recursive: true, IncludeItemTypes: type, SortOrder: 'Descending', Limit: 30, EnableImages: false, EnableTotalRecordCount: false };
+        Object.keys(steps[i]).forEach(function (k) { q[k] = steps[i][k]; });
+        return a.getItems(uid, q).then(function (r) {
           ((r && r.Items) || []).forEach(function (it) { if (out[type].indexOf(it.Id) < 0) out[type].push(it.Id); });
-        }).catch(function () {});
-      })).then(function () { return out; });
+        }).catch(function () {}).then(function () { return fill(type, i + 1); });
+      }
+      return Promise.all([fill('Movie', 0), fill('Series', 0)]).then(function () { return out; });
     });
   }
 
   function loadTop10() {
     var a = api(), uid = userId(), wk = isoWeek(new Date()).key;
     var cache = topCacheRead();
-    var lists = cache && cache.week === wk && cache.user === uid && cache.Movie && cache.Series ? Promise.resolve(cache)
+    // v3: Listen aus 2.16 mit leerer Serien-Liste nicht weiterverwenden
+    var lists = cache && cache.v === 3 && cache.week === wk && cache.user === uid && cache.Movie && cache.Series && cache.Series.length ? Promise.resolve(cache)
       : computeTop10(a, uid).then(function (out) {
-        var c = { week: wk, user: uid, Movie: out.Movie.slice(0, 24), Series: out.Series.slice(0, 24) };
+        var c = { v: 3, week: wk, user: uid, Movie: out.Movie.slice(0, 24), Series: out.Series.slice(0, 24) };
         topCacheWrite(c);
         return c;
       });
@@ -947,8 +958,10 @@
     if (root.classList.contains('jdx-pcenter-off') !== off) root.classList.toggle('jdx-pcenter-off', off);
 
     if (playerWatch && !playerWatch.has(bar)) {
+      // nur die Button-Leiste beobachten: Fortschrittsbalken und Zeiten ändern sich während der Wiedergabe
+      // ständig und würden sonst laufend eine Neuberechnung der Leiste auslösen
       var mo = new MutationObserver(schedulePlayerLayout);
-      mo.observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      mo.observe(bar.querySelector('.buttons') || bar, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
       if (window.ResizeObserver) new ResizeObserver(schedulePlayerLayout).observe(bar);
       playerWatch.set(bar, true);
     }
@@ -963,10 +976,27 @@
     if (btn.classList.contains('jdx-nav-active') !== home) btn.classList.toggle('jdx-nav-active', home);
   }
 
+  // Breite des Inhalts ohne aufgezwungene Mindestbreite: vom linken Rand des ersten bis zum rechten des letzten Kindes
+  function naturalWidth(box) {
+    var kids = Array.prototype.filter.call(box.children, function (c) { return c.getClientRects().length; });
+    if (!kids.length) return 0;
+    return kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
+  }
+
   // Navigation mittig in der Kopfleiste – nur, wenn sie dort weder Zurück-Button noch die Symbole rechts berührt
   function updateNavCenter() {
     var r = document.documentElement;
     var stack = S.navPills && S.navCenter && document.querySelector('.MuiAppBar-root .MuiToolbar-root > .MuiStack-root');
+    // Bibliotheks-Leiste (zweite Werkzeugleiste, z. B. „Alle abspielen“) bildet mit der Navigation eine Insel:
+    // beide bekommen die Breite der breiteren von beiden
+    var lib = document.querySelector('.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root');
+    var hasLib = !!(lib && lib.getClientRects().length && stack && S.headerIslands);
+    if (r.classList.contains('jdx-libbar') !== hasLib) r.classList.toggle('jdx-libbar', hasLib);
+    if (hasLib) {
+      var nw = naturalWidth(stack) + 8, lw = naturalWidth(lib) + 20;
+      var w = Math.ceil(Math.max(nw, lw)) + 'px';
+      if (r.style.getPropertyValue('--jdx-pair-w') !== w) r.style.setProperty('--jdx-pair-w', w);
+    }
     if (!stack || !stack.getClientRects().length) { r.classList.remove('jdx-nav-center'); return; }
     var bar = stack.parentElement, tb = bar.getBoundingClientRect(), w = stack.getBoundingClientRect().width;
     var left = tb.left + (tb.width - w) / 2, right = left + w, gap = 16, fits = true, after = false;
@@ -2162,6 +2192,7 @@
       add(row('Eckenradius', 'Karten, Schaltflächen und Dialoge', rangeCtl('radius', 0, 24, 1, px)));
       add(row('Schriftart', null, selectCtl('font', FONT_OPTS)));
       add(row('Navigation als Pillen-Leiste', 'Startseite, Favoriten und Bibliotheken als zusammenhängende Leiste mit gefüllter aktiver Seite (Jellyfin 12)', toggleCtl('navPills')));
+      add(row('Verzierung nach Überschriften', 'Feiner Punkt mit auslaufender Linie in der Akzentfarbe hinter den Rubriken der Startseite (Themes mit eigenem Schmuck behalten ihren)', toggleCtl('headingOrnament')));
       add(row('Kopfleiste als Inseln', 'Keine durchgehende Leiste: Navigation und Bedienelemente schweben als Glas-Inseln über der Seite', toggleCtl('headerIslands')));
       add(row('Navigation mittig', 'Pillen-Leiste in der Mitte der Kopfleiste (rückt nach links, wenn das Fenster dafür zu schmal ist)', toggleCtl('navCenter')));
       add(row('SyncPlay und „Auf Gerät wiedergeben“ ausblenden', 'Die beiden Symbole in der Kopfleiste. Ein laufendes Streamen auf ein anderes Gerät bleibt sichtbar.', toggleCtl('hideCastSync')));
@@ -2393,7 +2424,13 @@
       btn.innerHTML = PALETTE_SVG;
       btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openSettings(); });
       if (ref && ref.parentNode) ref.parentNode.insertBefore(btn, ref);
-      else toolbar.insertBefore(btn, toolbar.lastElementChild);
+      else {
+        // ohne Suche (z. B. Dashboard mit Hilfe-Button): in dieselbe Symbol-Box wie die übrigen Buttons,
+        // sonst stünde die Palette als eigene Insel neben ihnen
+        var box = toolbar.querySelector(':scope > .MuiBox-root');
+        if (box && !box.querySelector('[aria-controls="app-user-menu"]')) box.appendChild(btn);
+        else toolbar.insertBefore(btn, toolbar.lastElementChild);
+      }
       return;
     }
 
@@ -2430,6 +2467,8 @@
   }
 
   function tick() {
+    // Fenster minimiert oder verdeckt: nichts prüfen (spart Rechenzeit im Hintergrund)
+    if (started && document.hidden) return;
     if (!started) {
       if (!isJellyfin()) return;
       started = true;

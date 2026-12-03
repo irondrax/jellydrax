@@ -801,6 +801,21 @@ public sealed class MainForm : Form
         base.OnResize(e);
         var max = WindowState == FormWindowState.Maximized && !_fullscreen;
         if (max != _lastPostedMax) PostWinState();
+        // Minimiert: WebView2 darf Arbeitsspeicher freigeben (Caches, Grafikpuffer); beim Wiederherstellen normal
+        if (_core != null)
+        {
+            try
+            {
+                var level = WindowState == FormWindowState.Minimized
+                    ? CoreWebView2MemoryUsageTargetLevel.Low
+                    : CoreWebView2MemoryUsageTargetLevel.Normal;
+                if (_core.MemoryUsageTargetLevel != level) _core.MemoryUsageTargetLevel = level;
+            }
+            catch (Exception)
+            {
+                // ältere WebView2-Laufzeit ohne diese Funktion
+            }
+        }
     }
 
     private void BeginNonClientAction(int hit)

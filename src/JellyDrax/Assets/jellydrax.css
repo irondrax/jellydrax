@@ -452,9 +452,7 @@ html.jdx.jdx-glassmode .skinHeader.skinHeader-withBackground:not(.osdHeader) {
 
 html.jdx.jdx-glassmode .homeLibraryButton,
 html.jdx.jdx-glassmode .mainAnimatedPage:not(#videoOsdPage) .paperList,
-html.jdx.jdx-glassmode .mainAnimatedPage:not(#videoOsdPage) .visualCardBox,
 html.jdx.jdx-glassmode .mainAnimatedPage:not(#videoOsdPage) .detailRibbon,
-html.jdx.jdx-glassmode .mainAnimatedPage:not(#videoOsdPage) .listItem.listItem-border,
 html.jdx.jdx-glassmode .mainDrawer,
 html.jdx.jdx-glassmode .MuiDrawer-paper,
 html.jdx.jdx-glassmode .MuiMenu-paper,
@@ -464,6 +462,13 @@ html.jdx.jdx-glassmode .actionSheet {
   background: var(--jdx-glass-bg) !important;
   -webkit-backdrop-filter: var(--jdx-glass-blur);
   backdrop-filter: var(--jdx-glass-blur);
+  border: 1px solid var(--jdx-glass-border) !important;
+}
+/* Karten und Listenzeilen gibt es zu Hunderten: ohne eigenen Weichzeichner (jeder backdrop-filter
+   muss beim Scrollen einzeln neu berechnet werden), dafür etwas dichter getönt */
+html.jdx.jdx-glassmode .mainAnimatedPage:not(#videoOsdPage) .visualCardBox,
+html.jdx.jdx-glassmode .mainAnimatedPage:not(#videoOsdPage) .listItem.listItem-border {
+  background: var(--jdx-glass-bg-strong, var(--jdx-glass-bg)) !important;
   border: 1px solid var(--jdx-glass-border) !important;
 }
 html.jdx.jdx-glassmode .homeLibraryButton:hover { background: var(--jdx-glass-bg-strong) !important; border-color: rgba(255, 255, 255, 0.35) !important; }
@@ -563,7 +568,6 @@ html.jdx.jdx-liquid .jdx-mb-nav,
 html.jdx.jdx-liquid .jdx-mb-mute,
 html.jdx.jdx-liquid .mainAnimatedPage:not(#videoOsdPage) .detailRibbon,
 html.jdx.jdx-liquid .mainAnimatedPage:not(#videoOsdPage) .paperList,
-html.jdx.jdx-liquid .mainAnimatedPage:not(#videoOsdPage) .visualCardBox,
 html.jdx.jdx-liquid .MuiMenu-paper,
 html.jdx.jdx-liquid .MuiPopover-paper,
 html.jdx.jdx-liquid .MuiDrawer-paper,
@@ -576,6 +580,12 @@ html.jdx.jdx-liquid .actionSheet {
   backdrop-filter: var(--jdx-lg-blur) !important;
 }
 
+/* Karten (zu Hunderten): Glas-Optik ohne eigenen Weichzeichner */
+html.jdx.jdx-liquid .mainAnimatedPage:not(#videoOsdPage) .visualCardBox {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04)), rgba(var(--jdx-surface-rgb), 0.55) !important;
+  border: 0 !important;
+  box-shadow: var(--jdx-lg-rim), var(--jdx-lg-shadow) !important;
+}
 /* Pillen und Buttons: starke Linse */
 html.jdx.jdx-liquid .homeLibraryButton,
 html.jdx.jdx-liquid .jdx-btn:not(.jdx-btn-primary),
@@ -621,9 +631,9 @@ html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root.MuiAppBar-colorTra
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root .MuiButton-root { border-radius: 999px; }
-html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root .MuiButton-root:hover,
-html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:hover {
+html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) .MuiButton-root { border-radius: 999px; }
+html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) .MuiButton-root:hover,
+html.jdx.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) .MuiIconButton-root:hover {
   background: rgba(255, 255, 255, 0.14);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
@@ -899,7 +909,7 @@ html.jdx.jdx-epanel #previewPopup .itemProgressBarForeground { background: linea
    Navigation in der Kopfleiste als Pillen-Leiste (Jellyfin 12)
    ===================================================================== */
 
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root {
   align-items: center;
   padding: 4px;
   border-radius: 999px;
@@ -909,7 +919,7 @@ html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root
   backdrop-filter: blur(16px) saturate(1.4);
   flex-wrap: nowrap;
 }
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root {
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root {
   margin: 0 !important;
   min-width: 0;
   padding: 5px 16px;
@@ -922,33 +932,33 @@ html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root
   color: var(--jdx-muted);
   transition: background-color 0.18s ease, color 0.18s ease;
 }
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root .MuiButton-startIcon { display: none; }
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:hover {
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root .MuiButton-startIcon { display: none; }
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:hover {
   background: rgba(var(--jdx-text-rgb), 0.1);
   color: var(--jdx-text);
 }
 /* mittig in der Kopfleiste (JS prüft, dass nichts überlappt) */
-html.jdx.jdx-navpills.jdx-nav-center .MuiAppBar-root .MuiToolbar-root { position: relative; }
-html.jdx.jdx-navpills.jdx-nav-center:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
+html.jdx.jdx-navpills.jdx-nav-center .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) { position: relative; }
+html.jdx.jdx-navpills.jdx-nav-center:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
 }
 /* aktive Seite: gefüllte Pille */
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary,
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .jdx-nav-active {
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-colorPrimary,
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .jdx-nav-active {
   background: var(--jdx-text);
   color: var(--jdx-bg) !important;
 }
 /* Server-Button wird zu "Startseite" (Text kommt aus --jdx-home-label) */
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:first-child { font-size: 0 !important; }
-html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:first-child::after {
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:first-child { font-size: 0 !important; }
+html.jdx.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:first-child::after {
   content: var(--jdx-home-label, "Startseite");
   font-size: 0.84rem;
   font-weight: 650;
 }
-html.jdx.jdx-liquid.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
+html.jdx.jdx-liquid.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root {
   background: var(--jdx-lg-fill);
   border: 0;
   box-shadow: var(--jdx-lg-rim);
@@ -1006,12 +1016,83 @@ html.jdx.jdx-islands.jdx-liquid {
   --jdx-isl-l: inset 1px 0 0 rgba(255, 255, 255, 0.22);
   --jdx-isl-r: inset -1px 0 0 rgba(255, 255, 255, 0.1);
 }
-/* rechte Insel besteht aus mehreren Teilen: Linse nur oben/unten, sonst entstünden Kanten an den Nahtstellen */
-html.jdx.jdx-islands.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > :is(.MuiBox-root, .jdx-winctl) {
+/* =====================================================================
+   Bibliotheks-Leiste (Jellyfin 12: zweite Werkzeugleiste mit „Alle abspielen“, Zufall, Filter,
+   Sortierung, Ansicht, Seiten) – als untere Hälfte der Navigations-Insel, nicht als eigene Insel
+   ===================================================================== */
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  min-height: 0 !important;
+  margin: 4px auto 0;
+  padding: 3px 12px 4px !important;
+  box-sizing: border-box;
+  flex-wrap: nowrap !important;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 22px;
+  color: var(--jdx-text);
+  background: var(--jdx-isl-bg);
+  box-shadow: var(--jdx-isl-t), var(--jdx-isl-b), var(--jdx-isl-l), var(--jdx-isl-r), var(--jdx-isl-shadow);
+  -webkit-backdrop-filter: var(--jdx-isl-blur);
+  backdrop-filter: var(--jdx-isl-blur);
+}
+/* zusammengefügt (Navigation mittig): gleiche Breite, oben eckig an die Navigation gesetzt */
+html.jdx.jdx-islands.jdx-libbar.jdx-nav-center:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+  min-width: var(--jdx-pair-w, auto);
+  margin-top: -3px;
+  border-radius: 0 0 22px 22px;
+  box-shadow: inset 0 1px 0 rgba(var(--jdx-text-rgb), 0.08), var(--jdx-isl-b), var(--jdx-isl-l), var(--jdx-isl-r), var(--jdx-isl-shadow);
+}
+html.jdx.jdx-islands.jdx-libbar.jdx-nav-center:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root:not(#jdx-islands-x) {
+  min-width: var(--jdx-pair-w, auto);
+  justify-content: center;
+  border-radius: 22px 22px 0 0;
+  box-shadow: var(--jdx-isl-t), var(--jdx-isl-l), var(--jdx-isl-r);
+}
+html.jdx.jdx-islands.jdx-cyber.jdx-libbar:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root,
+html.jdx.jdx-islands.jdx-fx-witcher.jdx-libbar:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root,
+html.jdx.jdx-islands.jdx-fx-witcher.jdx-libbar.jdx-nav-center:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root:not(#jdx-islands-x) { border-radius: 0 !important; }
+/* Inhalt der Leiste: Abstände angleichen */
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > * { margin: 0 !important; flex-grow: 0 !important; flex-basis: auto !important; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiStack-root { margin: 0 !important; gap: 6px; flex-grow: 0; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiStack-root > :not(style) ~ :not(style) { margin-left: 0 !important; }
+/* Buttons: runde Pillen in Textfarbe statt lila Block – „Alle abspielen“ dezent hervorgehoben */
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root { box-shadow: none !important; gap: 2px; border-radius: 999px; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root :is(.MuiButton-root, .MuiIconButton-root) {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--jdx-text) !important;
+  background: transparent;
+  text-transform: none;
+  font-weight: 600;
+  transition: background-color 0.18s ease;
+}
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButton-contained { background: rgba(var(--jdx-text-rgb), 0.13) !important; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButton-contained:first-child { background: var(--jdx-text) !important; color: var(--jdx-bg) !important; padding: 0 14px; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root :is(.MuiButton-root, .MuiIconButton-root):hover { background: rgba(var(--jdx-text-rgb), 0.16) !important; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButton-contained:first-child:hover { background: rgba(var(--jdx-text-rgb), 0.86) !important; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root :is(.Mui-disabled, :disabled) { opacity: 0.35; background: transparent !important; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiChip-root { height: 26px; background: rgba(var(--jdx-text-rgb), 0.08); color: var(--jdx-muted); }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiTouchRipple-root { display: none; }
+html.jdx.jdx-islands.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
   -webkit-backdrop-filter: var(--jdx-lg-lens-y);
   backdrop-filter: var(--jdx-lg-lens-y);
 }
-html.jdx.jdx-islands.jdx-liquid .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+html.jdx.jdx-islands.jdx-fx-kintsugi:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButton-contained:first-child { background: #0c0d0e !important; color: #eadfbf !important; box-shadow: inset 0 0 0 1px rgba(184, 156, 88, 0.75) !important; }
+html.jdx.jdx-islands.jdx-cyber:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButton-contained:first-child { background: var(--jdx-accent) !important; color: #000 !important; border-radius: 0 !important; }
+
+/* rechte Insel besteht aus mehreren Teilen: Linse nur oben/unten, sonst entstünden Kanten an den Nahtstellen */
+html.jdx.jdx-islands.jdx-liquid:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > :is(.MuiBox-root, .jdx-winctl) {
+  -webkit-backdrop-filter: var(--jdx-lg-lens-y);
+  backdrop-filter: var(--jdx-lg-lens-y);
+}
+html.jdx.jdx-islands.jdx-liquid .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
 html.jdx.jdx-islands.jdx-cyber {
   --jdx-isl-bg: rgba(var(--jdx-bg-rgb), 0.88);
   --jdx-isl-t: inset 0 1px 0 rgba(var(--jdx-accent-rgb), 0.45);
@@ -1029,11 +1110,11 @@ html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root:not(#jdx-islands-
   backdrop-filter: none !important;
   padding-top: 6px;
 }
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root { min-height: 50px; }
-html.jdx-frameless.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root { padding-right: 10px !important; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) { min-height: 50px; }
+html.jdx-frameless.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) { padding-right: 10px !important; }
 
 /* Navigation-Insel */
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:not(#jdx-islands-x) {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root:not(#jdx-islands-x) {
   height: var(--jdx-isl-h);
   box-sizing: border-box;
   align-items: center;
@@ -1045,10 +1126,10 @@ html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root 
   -webkit-backdrop-filter: var(--jdx-isl-blur);
   backdrop-filter: var(--jdx-isl-blur);
 }
-html.jdx.jdx-islands.jdx-cyber:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:not(#jdx-islands-x) { border-radius: 0; }
+html.jdx.jdx-islands.jdx-cyber:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root:not(#jdx-islands-x) { border-radius: 0; }
 
 /* Zurück-/Menü-Button links als eigene runde Insel */
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiIconButton-root {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiIconButton-root {
   width: var(--jdx-isl-h);
   height: var(--jdx-isl-h);
   margin-right: 10px;
@@ -1059,7 +1140,7 @@ html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root 
 }
 
 /* rechte Insel: Symbole + Benutzer + Fenster-Buttons */
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > :is(.MuiBox-root, .jdx-winctl) {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > :is(.MuiBox-root, .jdx-winctl) {
   position: static;
   flex: 0 0 auto;
   height: var(--jdx-isl-h);
@@ -1075,25 +1156,25 @@ html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root 
   backdrop-filter: var(--jdx-isl-blur);
 }
 /* erstes Teilstück (Symbol-Box) schiebt die Insel nach rechts und rundet links */
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root:not(.MuiBox-root + .MuiBox-root) {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiBox-root:not(.MuiBox-root + .MuiBox-root) {
   margin-left: auto;
   padding-left: 3px;
   border-radius: 999px 0 0 999px;
   box-shadow: var(--jdx-isl-t), var(--jdx-isl-b), var(--jdx-isl-l), var(--jdx-isl-shadow);
 }
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > :is(.MuiBox-root, .jdx-winctl):last-child {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > :is(.MuiBox-root, .jdx-winctl):last-child {
   padding-right: 3px;
   border-top-right-radius: 999px;
   border-bottom-right-radius: 999px;
   box-shadow: var(--jdx-isl-t), var(--jdx-isl-b), var(--jdx-isl-r), var(--jdx-isl-shadow);
 }
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root:not(.MuiBox-root + .MuiBox-root):last-child {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiBox-root:not(.MuiBox-root + .MuiBox-root):last-child {
   box-shadow: var(--jdx-isl-t), var(--jdx-isl-b), var(--jdx-isl-l), var(--jdx-isl-r), var(--jdx-isl-shadow);
 }
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root:empty { display: none; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiBox-root:empty { display: none; }
 /* Fenster-Buttons durch eine feine Linie abgesetzt */
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .jdx-winctl { gap: 2px; padding-left: 9px; position: relative; inset: auto; }
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .jdx-winctl::before {
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .jdx-winctl { gap: 2px; padding-left: 9px; position: relative; inset: auto; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .jdx-winctl::before {
   content: "";
   position: absolute;
   left: 3px;
@@ -1102,7 +1183,7 @@ html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root 
   width: 1px;
   background: rgba(var(--jdx-text-rgb), 0.16);
 }
-html.jdx.jdx-islands.jdx-cyber:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > :is(.MuiBox-root, .jdx-winctl) { border-radius: 0 !important; }
+html.jdx.jdx-islands.jdx-cyber:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > :is(.MuiBox-root, .jdx-winctl) { border-radius: 0 !important; }
 /* Profilbild: Jellyfin zeigt es als 40-px-Avatar ohne Innenabstand – in der Insel auf 32 px
    verkleinern und wie die übrigen Symbole mittig in einen 40-px-Kreis setzen */
 html.jdx:not(.transparentDocument) .MuiAppBar-root .MuiIconButton-root:has(> .MuiAvatar-root) { padding: 4px !important; width: 40px; height: 40px; }
@@ -1113,7 +1194,7 @@ html.jdx:not(.transparentDocument) .MuiAppBar-root .MuiIconButton-root > .MuiAva
   box-shadow: 0 0 0 1.5px rgba(var(--jdx-text-rgb), 0.28);
 }
 /* Symbole etwas kompakter, damit sie in die Insel passen */
-html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root .MuiIconButton-root { padding: 8px; }
+html.jdx.jdx-islands:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiBox-root .MuiIconButton-root { padding: 8px; }
 
 /* =====================================================================
    Hover-Effekt "Glitch" (Cyberpunk): kurzer RGB-Versatz mit Streifen beim Überfahren
@@ -1268,22 +1349,22 @@ html.jdx.jdx-cyber:not(.transparentDocument) .MuiAppBar-root.MuiAppBar-colorDefa
   border-bottom: 1px solid rgba(var(--jdx-accent-rgb), 0.55);
   box-shadow: 0 1px 0 rgba(0, 240, 255, 0.18), 0 10px 30px -18px rgba(var(--jdx-accent-rgb), 0.45) !important;
 }
-html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
+html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root {
   border-radius: 0;
   clip-path: var(--jdx-chamfer-s);
   background: rgba(var(--jdx-surface-rgb), 0.9);
   border: 0;
   box-shadow: inset 0 0 0 1px rgba(var(--jdx-accent-rgb), 0.32);
 }
-html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root {
+html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root {
   border-radius: 0;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.78rem;
 }
-html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:first-child::after { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
-html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary,
-html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .jdx-nav-active {
+html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:first-child::after { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-colorPrimary,
+html.jdx.jdx-cyber.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .jdx-nav-active {
   background: var(--jdx-accent);
   color: #000 !important;
 }
@@ -1342,6 +1423,25 @@ html.jdx.jdx-cyber #jdx-settings input[type="password"] { border-radius: 0; }
 
 /* Scrollleisten */
 html.jdx.jdx-cyber ::-webkit-scrollbar-thumb { background-color: rgba(var(--jdx-accent-rgb), 0.6); border-radius: 0; }
+
+/* Dezente Verzierung hinter den Überschriften der Startseite: Punkt + auslaufende Linie in der
+   Akzentfarbe. Themes mit eigenem Rubriken-Schmuck (Witcher, Onyx & Gold, Cyberpunk) behalten ihren. */
+html.jdx.jdx-ornament:not(.jdx-fx-witcher):not(.jdx-fx-kintsugi):not(.jdx-cyber) #homeTab :is(.sectionTitle-cards, .jdx-genre-section .sectionTitle) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+}
+html.jdx.jdx-ornament:not(.jdx-fx-witcher):not(.jdx-fx-kintsugi):not(.jdx-cyber) #homeTab :is(.sectionTitle-cards, .jdx-genre-section .sectionTitle)::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 7.5em;
+  height: 7px;
+  background:
+    radial-gradient(circle, rgba(var(--jdx-accent-rgb), 0.95) 0 2.2px, transparent 2.8px) 0 50% / 7px 7px no-repeat,
+    radial-gradient(circle, rgba(var(--jdx-accent-rgb), 0.5) 0 1.4px, transparent 2px) 11px 50% / 5px 5px no-repeat,
+    linear-gradient(90deg, rgba(var(--jdx-accent-rgb), 0.55), rgba(var(--jdx-accent-rgb), 0)) 20px 50% / calc(100% - 20px) 1px no-repeat;
+  opacity: 0.85;
+}
 
 /* =====================================================================
    Genre-Rubriken auf der Startseite (nutzen Jellyfins Karten-Klassen)
@@ -1440,8 +1540,8 @@ html.jdx.jdx-cyber ::-webkit-scrollbar-thumb { background-color: rgba(var(--jdx-
 .jdx-winctl button svg { width: 11px; height: 11px; }
 .jdx-winctl button:active { background: rgba(var(--jdx-text-rgb), 0.2); }
 /* Kopfleiste (Jellyfin 12): bündig am rechten Fensterrand wie bei Windows, unabhängig vom Innenabstand */
-html.jdx-frameless .MuiAppBar-root .MuiToolbar-root { position: relative; padding-right: 150px !important; }
-html.jdx-frameless .MuiAppBar-root .MuiToolbar-root > .jdx-winctl {
+html.jdx-frameless .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) { position: relative; padding-right: 150px !important; }
+html.jdx-frameless .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .jdx-winctl {
   position: absolute;
   top: 0;
   right: 4px;
@@ -2609,19 +2709,19 @@ html.jdx.jdx-islands.jdx-fx-witcher {
   --jdx-isl-r: inset -1px 0 0 var(--wt-line);
   --jdx-isl-shadow: 0 12px 30px -14px #000;
 }
-html.jdx.jdx-islands.jdx-fx-witcher:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:not(#jdx-islands-x),
-html.jdx.jdx-islands.jdx-fx-witcher:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > :is(.MuiBox-root, .jdx-winctl),
-html.jdx.jdx-islands.jdx-fx-witcher:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiIconButton-root { border-radius: 0 !important; }
+html.jdx.jdx-islands.jdx-fx-witcher:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root:not(#jdx-islands-x),
+html.jdx.jdx-islands.jdx-fx-witcher:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > :is(.MuiBox-root, .jdx-winctl),
+html.jdx.jdx-islands.jdx-fx-witcher:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiIconButton-root { border-radius: 0 !important; }
 
-html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root,
-html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:first-child::after {
+html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root,
+html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:first-child::after {
   font-family: var(--wt-head);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
-html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root { border-radius: 0; color: var(--jdx-muted); padding: 5px 20px; }
-html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:hover { background: rgba(184, 56, 44, 0.16); color: #fff; }
-html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > :is(.MuiButton-colorPrimary, .jdx-nav-active) {
+html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root { border-radius: 0; color: var(--jdx-muted); padding: 5px 20px; }
+html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:hover { background: rgba(184, 56, 44, 0.16); color: #fff; }
+html.jdx.jdx-fx-witcher.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > :is(.MuiButton-colorPrimary, .jdx-nav-active) {
   background: var(--wt-brush);
   color: #fff !important;
   text-shadow: 0 1px 3px #000;
@@ -2748,10 +2848,10 @@ html.jdx.jdx-islands.jdx-fx-kintsugi {
   --jdx-isl-r: inset -1px 0 0 rgba(var(--og-brass-rgb), 0.22);
   --jdx-isl-shadow: 0 14px 30px -16px #000;
 }
-html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root { color: #a9a496; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.76rem; }
-html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:first-child::after { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; }
-html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-root:hover { background: rgba(255, 255, 255, 0.06); color: var(--og-silver); }
-html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > :is(.MuiButton-colorPrimary, .jdx-nav-active) {
+html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root { color: #a9a496; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.76rem; }
+html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:first-child::after { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; }
+html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:hover { background: rgba(255, 255, 255, 0.06); color: var(--og-silver); }
+html.jdx.jdx-fx-kintsugi.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > :is(.MuiButton-colorPrimary, .jdx-nav-active) {
   background: var(--og-gloss), #0c0d0e;
   color: #eadfbf !important;
   box-shadow: inset 0 0 0 1px rgba(var(--og-brass-rgb), 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
