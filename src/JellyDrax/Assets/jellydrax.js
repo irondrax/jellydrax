@@ -34,6 +34,9 @@
     kintsugi: { name: 'Onyx & Gold', fx: 'kintsugi', preset: { font: 'segoe', radius: 4, bgStyle: 'theme', texture: 'none', hover: 'glare', navPills: true, headerIslands: true },
       bgImage: 'radial-gradient(1000px 560px at 20% -10%, rgba(255,255,255,0.05), transparent 60%), radial-gradient(900px 520px at 100% 108%, rgba(184,156,88,0.06), transparent 62%), radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,0.55) 100%)',
       bg: '#08090a', surface: '#111214', surface2: '#1b1c1f', text: '#e7e3d8', muted: '#9b968a', accent: '#b89c58', accent2: '#d9d4c6' },
+    netflix: { name: 'Netflix', fx: 'netflix',
+      preset: { font: 'segoe', radius: 4, bgStyle: 'solid', texture: 'none', hover: 'netflix', navPills: true, navCenter: false, headerIslands: false, headingOrnament: false, 'mediaBar.style': 'billboard', 'mediaBar.indicator': 'none' },
+      bg: '#141414', surface: '#181818', surface2: '#2f2f2f', text: '#e5e5e5', muted: '#b3b3b3', accent: '#e50914', accent2: '#b20710' },
     glass: { name: 'Glass', glass: true, bg: '#0a0f1f', surface: '#151b33', surface2: '#212a4a', text: '#f4f6ff', muted: '#aeb6d4', accent: '#7aa2ff', accent2: '#c77dff' },
     jellydrax: { name: 'JellyDrax', bg: '#0d0b14', surface: '#17141f', surface2: '#231e2f', text: '#f2eefa', muted: '#a9a1b8', accent: '#9b5cff', accent2: '#00c2ff' },
     midnight: { name: 'Midnight', bg: '#090d18', surface: '#111827', surface2: '#1b2438', text: '#e8ecf7', muted: '#98a2bd', accent: '#4f8cff', accent2: '#8b5cf6' },
@@ -464,7 +467,7 @@
   // ------------------------------------------------- Theme-Dekor (eigene Ebenen, nur Optik)
   // Witcher: ziehender Nebel und Glut · Onyx & Gold: Lackglanz, Visier-Linien, Mäander-Band.
   // Liegt hinter dem Inhalt im Hintergrund-Container.
-  var FX_NAMES = ['witcher', 'kintsugi'];
+  var FX_NAMES = ['witcher', 'kintsugi', 'netflix'];
   function curFx() { return (THEMES[S.theme] || {}).fx || ''; }
   var DECO_HTML = {
     witcher: '<i class="wt-fog wt-fog-a"></i><i class="wt-fog wt-fog-b"></i><i class="wt-embers"></i><i class="wt-embers wt-embers-b"></i>',
@@ -1431,7 +1434,7 @@
   }
 
   // Diese Stile reichen bis unter die (dann transparente) Kopfleiste
-  var PULL_STYLES = ['cinema', 'spotlight', 'minimal'];
+  var PULL_STYLES = ['cinema', 'spotlight', 'minimal', 'billboard'];
   function updatePull() {
     if (!MB.el) return;
     MB.el.style.marginTop = '';
@@ -1495,7 +1498,8 @@
         el('div', { class: 'jdx-slide-video' })
       ]),
       el('div', { class: 'jdx-slide-shade' }),
-      body
+      body,
+      item.OfficialRating ? el('div', { class: 'jdx-agebadge', text: item.OfficialRating }) : null
     ]);
   }
 
@@ -1632,12 +1636,20 @@
     lazyImages(cur);
     lazyImages(all[(i + 1) % n]);
     lazyImages(all[(i - 1 + n) % n]);
-    // Position relativ zum aktiven Titel (für den Karussell-Stil)
+    if (S.mediaBar.style === 'mosaic') lazyImages(all[(i + 2) % n]);   // Mosaik zeigt zwei Titel voraus
+    // Position relativ zum aktiven Titel (für Banner und Mosaik)
     all.forEach(function (s, j) {
       var d = ((j - i) % n + n) % n;
       if (d > n / 2) d -= n;
-      s.setAttribute('data-pos', String(Math.max(-2, Math.min(2, d))));
+      // weiter entfernte Titel bekommen ±3 (ohne eigene Regel, unsichtbar) – sonst teilten sich
+      // mehrere Folien „2“ und lägen im Mosaik übereinander
+      s.setAttribute('data-pos', String(Math.max(-3, Math.min(3, d))));
     });
+    // Übergang fertig -> „is-settled“ (z. B. entfernt die Jalousie danach ihre Maske)
+    if (prevSlide) { prevSlide.classList.remove('is-settled'); clearTimeout(prevSlide._settle); }
+    cur.classList.remove('is-settled');
+    clearTimeout(cur._settle);
+    cur._settle = setTimeout(function () { if (cur.classList.contains('is-active')) cur.classList.add('is-settled'); }, (S.mediaBar.transition || 1.2) * 1000 + 80);
     // Animation neu starten
     cur.classList.remove('is-active');
     void cur.offsetWidth;
@@ -1947,12 +1959,18 @@
     ['split', 'Geteilt', 'Text auf Farbfläche links, Bild rechts'],
     ['spotlight', 'Spotlight', 'Volle Breite, Text rechts'],
     ['diagonal', 'Diagonal', 'Farbfläche mit schrägem Bildanschnitt'],
-    ['minimal', 'Minimal', 'Deckend, nur Bild, Titel und Buttons – mittig unten']
+    ['minimal', 'Minimal', 'Deckend, nur Bild, Titel und Buttons – mittig unten'],
+    ['billboard', 'Vorschau', 'Wie die große Vorschau bei Netflix: Logo links unten, Freigabe-Fahne rechts'],
+    ['letterbox', 'Leinwand', 'Cinemascope mit schwarzen Balken, Titel und Buttons im unteren Balken'],
+    ['mosaic', 'Mosaik', 'Großes Bild links, die nächsten zwei Titel als Kacheln rechts'],
+    ['strips', 'Lamellen', 'Bild als schräge Lamellen rechts, Titel auf Farbfläche links'],
+    ['portal', 'Portal', 'Bild in einem Bogenfenster mit Leuchtrand, Titel links']
   ];
 
   var MB_ANIMS = [
     ['fade', 'Überblenden'], ['slide', 'Schieben (seitlich)'], ['rise', 'Hochschieben'], ['zoom', 'Zoom'],
-    ['blur', 'Unschärfe'], ['wipe', 'Wischen'], ['diagonal', 'Diagonal wischen'], ['split', 'Öffnen von der Mitte']
+    ['blur', 'Unschärfe'], ['wipe', 'Wischen'], ['diagonal', 'Diagonal wischen'], ['split', 'Öffnen von der Mitte'],
+    ['glitch', 'Glitch (dezent)'], ['blinds', 'Jalousie'], ['depth', 'Tiefe']
   ];
   var TEXT_ANIMS = [['rise', 'Von unten einblenden'], ['fade', 'Einblenden'], ['slide', 'Von links hereingleiten'], ['scale', 'Heranzoomen'], ['blur', 'Aus Unschärfe'], ['none', 'Keine']];
   var INDICATORS = [['bars', 'Fortschrittsbalken'], ['dots', 'Punkte'], ['thumbs', 'Vorschaubilder'], ['counter', 'Zähler'], ['none', 'Keine']];
@@ -1965,6 +1983,11 @@
     ['shine', 'Lichtreflex', 'Glanzstreifen läuft über das Bild'],
     ['glare', 'Glanzpunkt', 'Weicher Lichtfleck folgt der Maus über das Bild'],
     ['glitch', 'Glitch', 'Kurzer RGB-Glitch mit Streifen und Scanlines wie in Cyberpunk 2077'],
+    ['netflix', 'Vergrößern', 'Nach kurzem Verweilen wächst die Karte über ihre Nachbarn (wie bei Netflix)'],
+    ['focus', 'Fokus', 'Die übrigen Karten der Reihe treten dunkel zurück'],
+    ['outline', 'Leuchtrahmen', 'Eine Lichtlinie läuft am Rand der Karte entlang'],
+    ['stack', 'Stapel', 'Hinter der Karte fächern sich zwei weitere auf'],
+    ['float', 'Schweben', 'Die Karte schwebt sanft auf und ab'],
     ['none', 'Keine', 'Keine Hover-Animation']
   ];
   var PAGE_ANIMS = [['rise', 'Von unten einblenden'], ['fade', 'Einblenden'], ['scale', 'Heranzoomen'], ['slide', 'Seitlich hereingleiten'], ['none', 'Keine']];
@@ -2056,7 +2079,32 @@
   function styleSketch(style) {
     var s = el('div', { class: 'jdx-sketch' });
     function bar(css, cls) { var i = el('i', cls ? { class: cls } : null); Object.assign(i.style, css); s.appendChild(i); }
-    if (style === 'cinema') {
+    var img = 'linear-gradient(135deg,#4b3a7a,#c08a5a)';
+    if (style === 'billboard') {
+      s.style.background = 'linear-gradient(77deg, rgba(13,11,20,.9) 0%, transparent 60%), linear-gradient(0deg, #0d0b14 0%, transparent 40%), ' + img;
+      bar({ left: '6%', top: '34%', width: '34%', height: '12px', background: '#fff' });
+      bar({ left: '6%', top: '64%', width: '13%', height: '8px', borderRadius: '2px', background: '#fff' }); bar({ left: '21%', top: '64%', width: '13%', height: '8px', borderRadius: '2px', opacity: '.45' });
+      bar({ right: '0', top: '58%', width: '12%', height: '9px', background: 'rgba(80,80,80,.8)', borderLeft: '2px solid #ddd' });
+    } else if (style === 'letterbox') {
+      s.style.background = '#000';
+      bar({ left: '0', top: '12%', width: '100%', height: '58%', background: img });
+      bar({ left: '6%', top: '80%', width: '26%', height: '6px', background: '#fff' });
+      bar({ left: '64%', top: '78%', width: '12%', height: '8px', borderRadius: '5px' }, 's-btn'); bar({ left: '79%', top: '78%', width: '12%', height: '8px', borderRadius: '5px', opacity: '.5' });
+    } else if (style === 'mosaic') {
+      s.style.background = '#0d0b14';
+      bar({ left: '4%', top: '8%', width: '61%', height: '84%', background: img, borderRadius: '6px' });
+      bar({ left: '67%', top: '8%', width: '29%', height: '40%', background: 'linear-gradient(135deg,#2f5a7a,#7ac0a0)', borderRadius: '6px', opacity: '.8' });
+      bar({ left: '67%', top: '52%', width: '29%', height: '40%', background: 'linear-gradient(135deg,#7a3a4b,#c0a05a)', borderRadius: '6px', opacity: '.8' });
+      bar({ left: '9%', top: '62%', width: '26%', height: '7px', background: '#fff' }); bar({ left: '9%', top: '76%', width: '12%', height: '7px', borderRadius: '5px' }, 's-btn');
+    } else if (style === 'strips') {
+      s.style.background = '#1a1626';
+      for (var k = 0; k < 5; k++) bar({ left: (40 + k * 12) + '%', top: '0', width: '10.5%', height: '100%', background: img, transform: 'skewX(-10deg)' });
+      bar({ left: '6%', top: '40%', width: '26%', height: '8px', background: '#fff' }); bar({ left: '6%', top: '60%', width: '14%', height: '7px', borderRadius: '5px' }, 's-btn');
+    } else if (style === 'portal') {
+      s.style.background = 'radial-gradient(circle at 72% 60%, rgba(155,92,255,.35), transparent 55%), #1a1626';
+      bar({ left: '54%', top: '14%', width: '34%', height: '86%', background: img, borderRadius: '50% 50% 0 0 / 34% 34% 0 0', boxShadow: '0 0 0 1px rgba(255,255,255,.4)' });
+      bar({ left: '7%', top: '44%', width: '30%', height: '8px', background: '#fff' }); bar({ left: '7%', top: '62%', width: '14%', height: '7px', borderRadius: '5px' }, 's-btn');
+    } else if (style === 'cinema') {
       s.style.background = 'linear-gradient(90deg, #0d0b14 0%, rgba(13,11,20,.4) 55%, transparent), linear-gradient(135deg,#4b3a7a,#1f5a7a)';
       bar({ left: '8%', top: '40%', width: '38%', height: '9px' }); bar({ left: '8%', top: '58%', width: '30%', height: '5px', opacity: '.6' });
       bar({ left: '8%', top: '72%', width: '16%', height: '8px', borderRadius: '6px' }, 's-btn');
@@ -2122,7 +2170,10 @@
         S.glass = !!t.glass;
         S.liquid = !!t.liquid;
         // Themes können passende Einstellungen mitbringen (z. B. Cyberpunk: eckig, Scanlines, Glitch-Hover)
-        if (t.preset) Object.keys(t.preset).forEach(function (k) { S[k] = t.preset[k]; });
+        if (t.preset) Object.keys(t.preset).forEach(function (k) {
+          if (k.indexOf('.') > 0) setPath(k, t.preset[k]); else S[k] = t.preset[k];
+        });
+        if (t.preset && t.preset['mediaBar.style'] && MB.el) renderSlides();
         changed('theme');
         renderTab();
       });
