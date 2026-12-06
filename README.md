@@ -25,7 +25,7 @@ Entwickelt für **Jellyfin 12.4** (funktioniert auch mit 10.10/10.11).
 Öffnen über das **Paletten-Symbol** in der Kopfleiste (neben der Suche), mit **Strg + ,** oder über das
 Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und werden in der App gespeichert.
 
-- **Design** – 12 fertige Themes: **Netflix** (Schwarz und Rot, Textlinks, Vorschau-Media-Bar, Vergrößern-Hover), **Liquid Glass** (klares Glas mit Linsen-Lichtbrechung an den Rändern,
+- **Design** – 11 fertige Themes: **Liquid Glass** (klares Glas mit Linsen-Lichtbrechung an den Rändern,
   der Farbhintergrund federt beim Scrollen), Glass Noir, **Cyberpunk 2077** (Gelb auf Schwarz, abgeschrägte Ecken,
   Scanlines, Glitch-Hover), **The Witcher 3** (rauchiges Anthrazit, Silberrahmen, glutroter Pinselstrich, Nebel
   und Glut), **Onyx & Gold** (glänzendes Schwarz, Messing nur als feine Visier-Linien und Mäander-Ornament), Glass, JellyDrax, Midnight,
@@ -36,13 +36,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
   Kopfleiste; SyncPlay und „Auf Gerät wiedergeben“ lassen sich dort ausblenden (Standard).
   Die Windows-Titelleiste übernimmt die Theme-Farbe.
 - **Media Bar**
-  - 12 Stile: *Kino* (volle Breite, bis unter die Kopfleiste), *Karte* (Titel unten links, Punkte/Fortschritt unter der Karte, Pillen-Pfeile unten
-    rechts), *Banner* (Banner mit angeschnittenen Nachbarn, Anzeige darunter), *Geteilt*, *Spotlight*
-    (Text rechts), *Diagonal*, *Minimal* (deckend) und ohne Beschreibung: *Vorschau* (wie die große Netflix-Vorschau,
-    mit Freigabe-Fahne), *Leinwand* (Cinemascope-Balken), *Mosaik* (die nächsten zwei Titel als Kacheln daneben),
-    *Lamellen* (Bild in schrägen Streifen), *Portal* (Bild im Bogenfenster mit Leuchtrand)
-  - 11 Übergänge: Überblenden, Schieben, Hochschieben, Zoom, Unschärfe, Wischen, Diagonal wischen, Öffnen von
-    der Mitte, **Glitch (dezent)**, **Jalousie**, **Tiefe** – jeweils kombinierbar mit der **Kamerafahrt (Ken Burns)**, die sich separat ein- und
+  - 7 Stile: *Kino* (volle Breite, bis unter die Kopfleiste), *Karte* (Titel unten links, Punkte/Fortschritt unter der Karte, Pillen-Pfeile unten
+    rechts), *Bannern* (Banner mit angeschnittenen Nachbarn, Anzeige darunter), *Geteilt*, *Spotlight*
+    (Text rechts), *Diagonal*, *Minimal* (deckend)
+  - 9 Übergänge: Überblenden, Schieben, Hochschieben, Zoom, Unschärfe, Wischen, Diagonal wischen, Öffnen von
+    der Mitte, **Glitch** (RGB-Versatz in Streifen wie in Cyberpunk 2077) – jeweils kombinierbar mit der **Kamerafahrt (Ken Burns)**, die sich separat ein- und
     ausschalten lässt
   - Übergangsdauer per Regler (0,3–3 s), Text-Animationen, Indikator (Fortschrittsbalken, Punkte, Vorschaubilder, Zähler), Höhe, Anzeigedauer
   - Inhalt: zufällig, neu hinzugefügt, neueste Veröffentlichungen, am besten bewertet, ungesehen, Favoriten;
@@ -62,8 +60,7 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 - **Updates** (Windows) – Suche nach neuen Versionen und Update mit einem Klick (Installer im Hintergrund bzw.
   Austausch der EXE, SHA-256-geprüft), automatische Prüfung beim Start.
 - **Animationen** – Hover über Poster/Medienfelder: **Diagonal** (Karte rückt dezent schräg, Bild gleitet gegenläufig), Anheben,
-  Lichtreflex, **Glanzpunkt** (Lichtfleck folgt der Maus), **Glitch** (kurzer RGB-Versatz wie in Cyberpunk 2077),
-  **Vergrößern** (wie Netflix), **Fokus** (Nachbarn treten zurück), **Leuchtrahmen**, **Stapel**, **Schweben**, keine – mit Live-Vorschau. Seitenwechsel-Animation und
+  Lichtreflex, **Glanzpunkt** (Lichtfleck folgt der Maus), **Glitch** (kurzer RGB-Versatz wie in Cyberpunk 2077), keine – mit Live-Vorschau. Seitenwechsel-Animation und
   Geschwindigkeit aller Animationen, Schalter „Animationen reduzieren“ (unabhängig von der Windows-Einstellung).
 - **Startseite** – **Top 10 Filme** und **Top 10 Serien der Woche** (wie bei Netflix, aus den Wiedergaben aller
   Benutzer der letzten 7 Tage, jede Kalenderwoche neu; unter Jellyfins Rubriken, über den Genre-Rubriken), Genre-Rubriken mit Jellyfins Rechtsklick-Menü (Action, Komödie, Science-Fiction …; gleiche Genres in verschiedenen
@@ -74,11 +71,11 @@ Rechtsklick-Menü der Titelleiste. Alle Änderungen sind sofort sichtbar und wer
 
 ## Installation
 
-**Installer:** `JellyDrax-Setup-2.19.0.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
+**Installer:** `JellyDrax-Setup-2.19.1.exe` ausführen. Installiert pro Benutzer (keine Adminrechte) nach
 `%LOCALAPPDATA%\Programs\JellyDrax`, legt einen **Startmenü-Eintrag** an (optional Desktop-Verknüpfung) und
 erscheint unter *Einstellungen → Apps → Installierte Apps*. Eine vorhandene Installation von
 „Jellyfin Desktop“ wird ersetzt – Server, Anmeldung und Fensterposition werden übernommen.
-Stille Installation: `JellyDrax-Setup-2.19.0.exe /S`.
+Stille Installation: `JellyDrax-Setup-2.19.1.exe /S`.
 
 **Ohne Installation:** `JellyDrax.exe` direkt ausführen (kein .NET nötig).
 
@@ -169,7 +166,7 @@ Server, sofern nicht `--enable-vaapi` und ein passender VA-API-Treiber die Hardw
 
 ```
 dotnet publish src/JellyDrax -c Release -o dist
-makensis -DVERSION=2.19.0 installer/JellyDrax.nsi
+makensis -DVERSION=2.19.1 installer/JellyDrax.nsi
 ```
 
 Benötigt das .NET 8 SDK und für den Installer [NSIS](https://nsis.sourceforge.io).

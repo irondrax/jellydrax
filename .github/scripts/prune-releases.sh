@@ -9,6 +9,17 @@ if ! gh release view "$current" --json url > /dev/null 2>&1; then
   echo "Release $current existiert noch nicht – nichts gelöscht."
   exit 0
 fi
+# Zurückgezogene Versionen (eine pro Zeile in .github/withdrawn-releases) immer entfernen
+if [ -f .github/withdrawn-releases ]; then
+  while read -r tag; do
+    [ -z "$tag" ] && continue
+    case "$tag" in \#*) continue ;; esac
+    if gh release view "$tag" --json url > /dev/null 2>&1; then
+      echo "Entferne zurückgezogenes Release $tag"
+      gh release delete "$tag" --cleanup-tag --yes
+    fi
+  done < .github/withdrawn-releases
+fi
 mapfile -t old < <(gh release list --limit 200 --json tagName,createdAt,isDraft |
   jq -r --argjson keep "$keep" '[.[] | select(.isDraft | not) | select(.tagName | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))]
                                  | sort_by(.createdAt) | reverse | .[$keep:] | .[].tagName')

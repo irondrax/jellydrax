@@ -316,57 +316,6 @@ html.jdx[data-jdx-hover="diagonal"] .card:hover .cardScalable {
 html.jdx[data-jdx-hover="diagonal"] .card:hover .cardImageContainer { transform: translate(-1.2%, 1.2%) scale(1.045); }
 html.jdx[data-jdx-hover="diagonal"] .card:hover .cardScalable::after { transform: translate(30%, 30%); opacity: 1; }
 
-/* Vergrößern (Netflix): nach kurzem Verweilen wächst die Karte über die Nachbarn */
-html.jdx[data-jdx-hover="netflix"] .card:hover { position: relative; z-index: 6; }
-html.jdx[data-jdx-hover="netflix"] .card:hover .cardScalable {
-  transform: scale(1.08);
-  transition-delay: calc(0.22s * var(--jdx-speed));
-  box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.85);
-}
-
-/* Fokus: die übrigen Karten der Reihe treten dunkel zurück */
-html.jdx[data-jdx-hover="focus"] .card .cardScalable {
-  transition: transform calc(0.3s * var(--jdx-speed)) var(--jdx-ease), box-shadow calc(0.3s * var(--jdx-speed)), filter calc(0.35s * var(--jdx-speed)) ease;
-}
-html.jdx[data-jdx-hover="focus"] .itemsContainer:hover .card:not(:hover) .cardScalable { filter: brightness(0.48) saturate(0.55); }
-html.jdx[data-jdx-hover="focus"] .card:hover .cardScalable { transform: translateY(-4px); box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.85); }
-
-/* Leuchtrahmen: eine Lichtlinie läuft am Rand der Karte entlang */
-@property --jdx-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-html.jdx[data-jdx-hover="outline"] .card .cardScalable::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  padding: 2px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(from var(--jdx-ang), transparent 0deg 230deg, rgba(var(--jdx-accent-rgb), 0) 240deg, rgba(var(--jdx-accent-rgb), 0.95) 330deg, #fff 352deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity calc(0.3s * var(--jdx-speed)) ease;
-}
-html.jdx[data-jdx-hover="outline"] .card:hover .cardScalable::after { opacity: 1; animation: jdx-outline-spin calc(2.6s * var(--jdx-speed)) linear infinite; }
-html.jdx[data-jdx-hover="outline"] .card:hover .cardScalable { transform: translateY(-3px); box-shadow: 0 0 24px -8px rgba(var(--jdx-accent-rgb), 0.6); }
-@keyframes jdx-outline-spin { to { --jdx-ang: 360deg; } }
-
-/* Stapel: hinter der Karte fächern sich zwei weitere auf */
-html.jdx[data-jdx-hover="stack"] .card:hover .cardScalable {
-  transform: translate(-4px, 4px);
-  box-shadow: 6px -6px 0 -1px rgba(var(--jdx-text-rgb), 0.24), 12px -12px 0 -3px rgba(var(--jdx-text-rgb), 0.11), 0 16px 28px -14px rgba(0, 0, 0, 0.8);
-}
-
-/* Schweben: sanftes Auf und Ab, solange die Maus darauf ist */
-html.jdx[data-jdx-hover="float"] .card:hover .cardScalable { animation: jdx-float calc(2.6s * var(--jdx-speed)) ease-in-out infinite; }
-@keyframes jdx-float {
-  0%, 100% { transform: translateY(-3px); box-shadow: 0 14px 22px -14px rgba(0, 0, 0, 0.75); }
-  50% { transform: translateY(-10px); box-shadow: 0 26px 32px -18px rgba(0, 0, 0, 0.55); }
-}
-html.jdx-reduce-motion[data-jdx-hover="float"] .card:hover .cardScalable,
-html.jdx-reduce-motion[data-jdx-hover="outline"] .card:hover .cardScalable::after { animation: none; }
-
 /* Glanzpunkt: weicher Lichtfleck folgt der Maus über das Bild (Position per Skript) */
 html.jdx[data-jdx-hover="glare"] .card .cardScalable { overflow: hidden; }
 html.jdx[data-jdx-hover="glare"] .card .cardScalable::after {
@@ -1477,12 +1426,12 @@ html.jdx.jdx-cyber ::-webkit-scrollbar-thumb { background-color: rgba(var(--jdx-
 
 /* Dezente Verzierung hinter den Überschriften der Startseite: Punkt + auslaufende Linie in der
    Akzentfarbe. Themes mit eigenem Rubriken-Schmuck (Witcher, Onyx & Gold, Cyberpunk) behalten ihren. */
-html.jdx.jdx-ornament:not(.jdx-fx-witcher):not(.jdx-fx-kintsugi):not(.jdx-cyber):not(.jdx-fx-netflix) #homeTab :is(.sectionTitle-cards, .jdx-genre-section .sectionTitle) {
+html.jdx.jdx-ornament:not(.jdx-fx-witcher):not(.jdx-fx-kintsugi):not(.jdx-cyber) #homeTab :is(.sectionTitle-cards, .jdx-genre-section .sectionTitle) {
   display: inline-flex;
   align-items: center;
   gap: 0.65em;
 }
-html.jdx.jdx-ornament:not(.jdx-fx-witcher):not(.jdx-fx-kintsugi):not(.jdx-cyber):not(.jdx-fx-netflix) #homeTab :is(.sectionTitle-cards, .jdx-genre-section .sectionTitle)::after {
+html.jdx.jdx-ornament:not(.jdx-fx-witcher):not(.jdx-fx-kintsugi):not(.jdx-cyber) #homeTab :is(.sectionTitle-cards, .jdx-genre-section .sectionTitle)::after {
   content: "";
   flex: 0 0 auto;
   width: 7.5em;
@@ -2029,8 +1978,8 @@ html.jdx-own-ratings .itemDetailPage .itemMiscInfo .mediaInfoCriticRating { disp
 
 /* Kino und Spotlight laufen nach unten ins Transparente aus und gehen so nahtlos in den
    Seitenhintergrund (Farbschein, Struktur) über – keine Kante unter der Media Bar. */
-.jdx-mb:is([data-style="cinema"], [data-style="spotlight"], [data-style="billboard"]) { background: transparent; }
-.jdx-mb:is([data-style="cinema"], [data-style="spotlight"], [data-style="billboard"]) :is(.jdx-slide-media, .jdx-slide-shade) {
+.jdx-mb:is([data-style="cinema"], [data-style="spotlight"]) { background: transparent; }
+.jdx-mb:is([data-style="cinema"], [data-style="spotlight"]) :is(.jdx-slide-media, .jdx-slide-shade) {
   -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 34%);
   mask-image: linear-gradient(0deg, transparent 0%, #000 34%);
 }
@@ -2256,159 +2205,6 @@ html.jdx-own-ratings .itemDetailPage .itemMiscInfo .mediaInfoCriticRating { disp
 .jdx-mb[data-style="banner"][data-ind="bars"] .jdx-mb-ind { left: 22%; right: 22%; transform: none; }
 .jdx-mb[data-style="banner"][data-ind="counter"] .jdx-mb-ind { right: auto; }
 
-/* =====================================================================
-   Stile Vorschau, Leinwand, Mosaik, Lamellen, Portal – alle ohne Beschreibung
-   ===================================================================== */
-.jdx-agebadge { display: none; }
-.jdx-mb:is([data-style="billboard"], [data-style="letterbox"], [data-style="mosaic"], [data-style="strips"], [data-style="portal"]) :is(.jdx-overview, .jdx-tagline) { display: none !important; }
-
-/* ---- Vorschau (wie die große Netflix-Vorschau) ---- */
-.jdx-mb[data-style="billboard"] .jdx-slide-shade {
-  background:
-    linear-gradient(77deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.32) 40%, rgba(0, 0, 0, 0) 85%),
-    linear-gradient(0deg, var(--jdx-bg) 0%, rgba(var(--jdx-bg-rgb), 0) 30%);
-}
-.jdx-mb[data-style="billboard"] .jdx-slide-body { left: 4vw; bottom: 26%; max-width: min(720px, 40%); }
-.jdx-mb[data-style="billboard"] .jdx-title-logo { max-height: 24vh; max-width: 100%; }
-.jdx-mb[data-style="billboard"] .jdx-title-text { font-size: clamp(2.4rem, 4.6vw, 5rem); font-weight: 800; letter-spacing: -0.01em; }
-.jdx-mb[data-style="billboard"] .jdx-btn { border-radius: 4px; padding: 0.55em 1.6em; font-weight: 700; }
-.jdx-mb[data-style="billboard"] .jdx-btn-primary { background: #fff !important; color: #000 !important; box-shadow: none !important; }
-.jdx-mb[data-style="billboard"] .jdx-btn-primary:hover { background: rgba(255, 255, 255, 0.75) !important; }
-.jdx-mb[data-style="billboard"] .jdx-btn:not(.jdx-btn-primary):not(.jdx-btn-icon) { background: rgba(109, 109, 110, 0.7); color: #fff; border: 0; }
-.jdx-mb[data-style="billboard"] .jdx-btn:not(.jdx-btn-primary):not(.jdx-btn-icon):hover { background: rgba(109, 109, 110, 0.45); }
-.jdx-mb[data-style="billboard"] .jdx-agebadge {
-  display: block;
-  position: absolute;
-  z-index: 4;
-  right: 0;
-  bottom: 30%;
-  padding: 0.45em 4vw 0.45em 0.9em;
-  border-left: 3px solid #dcdcdc;
-  background: rgba(51, 51, 51, 0.6);
-  color: #fff;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-}
-.jdx-mb[data-style="billboard"] .jdx-mb-mute { top: auto; bottom: calc(30% - 2px); right: calc(4vw + 7.5em); }
-.jdx-mb[data-style="billboard"] .jdx-mb-ind { bottom: 9%; }
-
-/* ---- Leinwand (Cinemascope mit Balken) ---- */
-.jdx-mb[data-style="letterbox"] { background: #000; }
-.jdx-mb[data-style="letterbox"] .jdx-slide { background: #000; }
-.jdx-mb[data-style="letterbox"] :is(.jdx-slide-media, .jdx-slide-shade) { top: 8%; bottom: 24%; height: auto; }
-.jdx-mb[data-style="letterbox"] .jdx-slide-shade { background: linear-gradient(0deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 30%), linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 18%); }
-.jdx-mb[data-style="letterbox"] .jdx-slide-body {
-  left: 4vw;
-  right: 4vw;
-  bottom: 0;
-  height: 24%;
-  max-width: none;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1.6em;
-}
-.jdx-mb[data-style="letterbox"] .jdx-slide-body > * { margin: 0 !important; }
-.jdx-mb[data-style="letterbox"] .jdx-title-logo { max-height: min(9vh, 78px); max-width: 26vw; }
-.jdx-mb[data-style="letterbox"] .jdx-title-text { font-size: clamp(1.2rem, 2vw, 2.1rem); text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; white-space: nowrap; }
-.jdx-mb[data-style="letterbox"] .jdx-meta { color: rgba(255, 255, 255, 0.7); }
-.jdx-mb[data-style="letterbox"] .jdx-meta .jdx-genres { display: none; }
-.jdx-mb[data-style="letterbox"] .jdx-actions { margin-left: auto !important; }
-.jdx-mb[data-style="letterbox"] .jdx-mb-nav { top: calc(8% + 34%); }
-.jdx-mb[data-style="letterbox"] .jdx-mb-ind { top: 2.4%; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); }
-.jdx-mb[data-style="letterbox"][data-ind="bars"] .jdx-mb-ind { left: 30%; right: 30%; transform: none; }
-.jdx-mb[data-style="letterbox"] .jdx-mb-mute { top: calc(8% + 1em); }
-
-/* ---- Mosaik: großes Bild links, die nächsten zwei Titel rechts (klickbar) ---- */
-.jdx-mb[data-style="mosaic"] { margin: 0.6em 3.3vw 0.9em; background: transparent; overflow: visible; height: calc(var(--jdx-mb-h) * 0.9); }
-.jdx-mb[data-style="mosaic"] .jdx-mb-stage { inset: 0 0 2.2em 0; }
-.jdx-mb[data-style="mosaic"] .jdx-slide {
-  visibility: visible;
-  opacity: 0;
-  pointer-events: none;
-  left: 0;
-  top: 0;
-  right: auto;
-  bottom: auto;
-  width: 66%;
-  height: 100%;
-  border-radius: calc(var(--jdx-radius) * 1.5);
-  background: var(--jdx-surface);
-  transform: scale(0.97);
-  animation: none !important;
-  box-shadow: 0 24px 46px -26px rgba(0, 0, 0, 0.85);
-  transition: left var(--jdx-mb-dur) var(--jdx-ease), top var(--jdx-mb-dur) var(--jdx-ease), width var(--jdx-mb-dur) var(--jdx-ease),
-    height var(--jdx-mb-dur) var(--jdx-ease), opacity var(--jdx-mb-dur) ease, transform var(--jdx-mb-dur) var(--jdx-ease), filter var(--jdx-mb-dur) ease;
-}
-.jdx-mb[data-style="mosaic"] .jdx-slide[data-pos="0"] { opacity: 1; transform: none; z-index: 3; pointer-events: auto; }
-.jdx-mb[data-style="mosaic"] .jdx-slide[data-pos="1"] { left: 67.4%; width: 32.6%; height: 48.8%; opacity: 1; transform: none; z-index: 2; pointer-events: auto; cursor: pointer; filter: brightness(0.75); }
-.jdx-mb[data-style="mosaic"] .jdx-slide[data-pos="2"] { left: 67.4%; top: 51.2%; width: 32.6%; height: 48.8%; opacity: 1; transform: none; z-index: 2; pointer-events: auto; cursor: pointer; filter: brightness(0.75); }
-.jdx-mb[data-style="mosaic"] .jdx-slide:is([data-pos="1"], [data-pos="2"]):hover { filter: none; }
-.jdx-mb[data-style="mosaic"] .jdx-slide[data-pos="-1"] { opacity: 0; transform: scale(0.94); }
-.jdx-mb[data-style="mosaic"] .jdx-slide-shade {
-  background:
-    linear-gradient(0deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 34%, rgba(0, 0, 0, 0) 62%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 55%);
-}
-.jdx-mb[data-style="mosaic"] .jdx-slide-body { left: 2em; bottom: 1.8em; max-width: min(620px, 80%); transition: opacity 0.3s ease; }
-.jdx-mb[data-style="mosaic"] .jdx-slide:not([data-pos="0"]) .jdx-slide-body { opacity: 0; pointer-events: none; }
-.jdx-mb[data-style="mosaic"] .jdx-title-logo { max-height: 110px; }
-.jdx-mb[data-style="mosaic"] .jdx-mb-prev { left: 12px; }
-.jdx-mb[data-style="mosaic"] .jdx-mb-next { right: auto; left: calc(66% - 58px); }
-.jdx-mb[data-style="mosaic"] .jdx-mb-nav { top: calc(50% - 1.1em); }
-.jdx-mb[data-style="mosaic"] .jdx-mb-mute { right: auto; left: calc(66% - 52px); top: 1em; }
-.jdx-mb[data-style="mosaic"] .jdx-mb-ind { top: auto; bottom: 0; height: 2.2em; left: 33%; right: auto; transform: translateX(-50%); }
-.jdx-mb[data-style="mosaic"][data-ind="bars"] .jdx-mb-ind { left: 8%; right: 42%; transform: none; }
-.jdx-mb[data-style="mosaic"] .jdx-ind-dot:not(.is-active) { background: rgba(var(--jdx-text-rgb), 0.3); }
-
-/* ---- Lamellen: Bild rechts in schrägen, schmal getrennten Streifen ---- */
-.jdx-mb[data-style="strips"] { background: var(--jdx-surface); margin: 0.6em 3.3vw 1.6em; border-radius: calc(var(--jdx-radius) * 1.5); }
-.jdx-mb[data-style="strips"] .jdx-slide { background: linear-gradient(90deg, var(--jdx-surface) 0%, var(--jdx-surface2) 100%); }
-.jdx-mb[data-style="strips"] .jdx-slide-media {
-  left: 36%;
-  -webkit-mask-image: repeating-linear-gradient(100deg, #000 0 17.6%, transparent 17.6% 19.2%), linear-gradient(90deg, transparent 0%, #000 12%);
-  mask-image: repeating-linear-gradient(100deg, #000 0 17.6%, transparent 17.6% 19.2%), linear-gradient(90deg, transparent 0%, #000 12%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-.jdx-mb[data-style="strips"] .jdx-slide-shade { background: linear-gradient(90deg, rgba(var(--jdx-surface-rgb), 0.9) 0%, rgba(var(--jdx-surface-rgb), 0) 46%); }
-.jdx-mb[data-style="strips"] .jdx-slide-body { left: 3.6vw; bottom: auto; top: 50%; transform: translateY(-50%); max-width: 34%; }
-.jdx-mb[data-style="strips"] .jdx-slide.is-active .jdx-slide-body { transform: translateY(-50%); }
-.jdx-mb[data-style="strips"] :is(.jdx-title-text, .jdx-meta) { color: var(--jdx-text); text-shadow: none; }
-.jdx-mb[data-style="strips"] .jdx-title-logo { max-height: 130px; }
-
-/* ---- Portal: Bild in einem Bogenfenster mit Leuchtrand ---- */
-.jdx-mb[data-style="portal"] {
-  margin: 0.6em 3.3vw 1.6em;
-  border-radius: calc(var(--jdx-radius) * 1.5);
-  background:
-    radial-gradient(42% 70% at 72% 62%, rgba(var(--jdx-accent-rgb), 0.28), transparent 70%),
-    linear-gradient(90deg, var(--jdx-surface) 0%, var(--jdx-bg) 100%);
-}
-.jdx-mb[data-style="portal"] .jdx-slide { background: transparent; }
-.jdx-mb[data-style="portal"] .jdx-slide-media {
-  left: auto;
-  right: 6%;
-  top: 9%;
-  width: 40%;
-  height: auto;
-  bottom: 0;
-  overflow: hidden;
-  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-  box-shadow: 0 0 0 2px rgba(var(--jdx-accent-rgb), 0.55), 0 0 46px -6px rgba(var(--jdx-accent-rgb), 0.55);
-}
-.jdx-mb[data-style="portal"] .jdx-slide-shade { background: linear-gradient(0deg, rgba(var(--jdx-bg-rgb), 0.55) 0%, rgba(var(--jdx-bg-rgb), 0) 25%); }
-.jdx-mb[data-style="portal"] .jdx-slide-body { left: 4.5vw; bottom: auto; top: 50%; transform: translateY(-50%); max-width: 44%; }
-.jdx-mb[data-style="portal"] :is(.jdx-title-text, .jdx-meta) { color: var(--jdx-text); }
-.jdx-mb[data-style="portal"] .jdx-title-logo { max-height: 140px; }
-.jdx-mb[data-style="portal"] .jdx-mb-mute { top: 1.2em; right: 1.4em; }
-
-/* Theme-Anpassungen der neuen Stile */
-html.jdx.jdx-cyber .jdx-mb:is([data-style="mosaic"], [data-style="strips"], [data-style="portal"]),
-html.jdx.jdx-cyber .jdx-mb[data-style="mosaic"] .jdx-slide { border-radius: 0; }
-html.jdx.jdx-liquid .jdx-mb[data-style="mosaic"] .jdx-slide,
-html.jdx.jdx-liquid .jdx-mb:is([data-style="strips"], [data-style="portal"]) { box-shadow: var(--jdx-lg-rim), var(--jdx-lg-shadow); }
-
 /* ------------------------------------------------------ Übergänge (Slides) */
 
 .jdx-slide.is-active,
@@ -2458,40 +2254,83 @@ html.jdx.jdx-liquid .jdx-mb:is([data-style="strips"], [data-style="portal"]) { b
 /* Alte Folie bleibt bis zum Ende des Übergangs stehen und ist dann sofort unsichtbar */
 @keyframes jdx-hold { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
 
-/* Glitch (dezent): kurzer Versatz in Streifen, leichte Farbverschiebung, dann ruhig */
+/* Glitch (wie der Cyberpunk-Glitch der Kacheln): die neue Folie springt mit RGB-Versatz herein –
+   zwei Farbkanäle (Cyan, Rot) als Kopien des Bildes in Streifen-Ausschnitten, Bildträger zittert,
+   Scanlines blitzen auf; nach ~40 % der Dauer ruhig. Kamerafahrt (Animation am Bild) bleibt unberührt. */
 .jdx-mb[data-anim="glitch"] .jdx-slide.is-active { animation-name: jdx-in-glitch; animation-timing-function: steps(1, end); }
 .jdx-mb[data-anim="glitch"] .jdx-slide.is-leaving { animation-name: jdx-hold; }
-@keyframes jdx-in-glitch {
-  0% { opacity: 0; clip-path: inset(0 0 100% 0); transform: none; filter: none; }
-  5% { opacity: 1; clip-path: inset(14% 0 62% 0); transform: translateX(-1.6%); filter: saturate(1.5) hue-rotate(-10deg); }
-  10% { opacity: 1; clip-path: inset(58% 0 18% 0); transform: translateX(1.4%); filter: saturate(1.4) hue-rotate(12deg); }
-  15% { opacity: 1; clip-path: inset(0 0 46% 0); transform: translateX(-0.8%); filter: contrast(1.18); }
-  20% { opacity: 1; clip-path: inset(32% 0 0 0); transform: translateX(0.9%); filter: saturate(1.3); }
-  26% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(-0.3%); filter: hue-rotate(-6deg); }
-  32%, 100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; filter: none; }
+@keyframes jdx-in-glitch { 0% { opacity: 0; } 4%, 100% { opacity: 1; } }
+.jdx-mb[data-anim="glitch"] .jdx-slide.is-active .jdx-slide-media {
+  animation: jdx-mbgl-base var(--jdx-mb-dur) steps(1, end) both;
+}
+.jdx-mb[data-anim="glitch"] .jdx-slide .jdx-slide-img::before,
+.jdx-mb[data-anim="glitch"] .jdx-slide .jdx-slide-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.jdx-mb[data-anim="glitch"] .jdx-slide .jdx-slide-img::before { filter: saturate(4) hue-rotate(150deg) brightness(1.1); }
+.jdx-mb[data-anim="glitch"] .jdx-slide .jdx-slide-img::after { filter: saturate(4) hue-rotate(-60deg) brightness(1.1); }
+.jdx-mb[data-anim="glitch"] .jdx-slide.is-active .jdx-slide-img::before { animation: jdx-mbgl-a var(--jdx-mb-dur) steps(1, end) both; }
+.jdx-mb[data-anim="glitch"] .jdx-slide.is-active .jdx-slide-img::after { animation: jdx-mbgl-b var(--jdx-mb-dur) steps(1, end) both; }
+.jdx-mb[data-anim="glitch"] .jdx-slide .jdx-slide-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+  opacity: 0;
+}
+.jdx-mb[data-anim="glitch"] .jdx-slide.is-active .jdx-slide-media::after { animation: jdx-mbgl-scan var(--jdx-mb-dur) steps(1, end) both; }
+.jdx-mb[data-anim="glitch"] .jdx-slide.is-active .jdx-slide-body { animation: jdx-mbgl-text var(--jdx-mb-dur) steps(1, end) both; }
+@keyframes jdx-mbgl-base {
+  0% { transform: none; filter: none; }
+  5% { transform: translate(-1.4%, 0); filter: contrast(1.35) saturate(1.5); }
+  10% { transform: translate(1.8%, 0.4%); filter: none; }
+  15% { transform: translate(-0.9%, -0.3%); filter: contrast(1.25) hue-rotate(-12deg); }
+  21% { transform: translate(1.2%, 0); filter: none; }
+  27% { transform: translate(-0.5%, 0); filter: brightness(1.25); }
+  33% { transform: translate(0.3%, 0); filter: none; }
+  40%, 100% { transform: none; filter: none; }
+}
+@keyframes jdx-mbgl-a {
+  0%, 40%, 100% { opacity: 0; transform: none; clip-path: none; }
+  4% { opacity: 0.9; transform: translate(-2.4%, 0); clip-path: inset(10% 0 72% 0); }
+  9% { opacity: 0.9; transform: translate(2%, 0.4%); clip-path: inset(54% 0 26% 0); }
+  14% { opacity: 0.9; transform: translate(-1.6%, -0.3%); clip-path: inset(30% 0 54% 0); }
+  20% { opacity: 0.9; transform: translate(2.6%, 0); clip-path: inset(76% 0 8% 0); }
+  26% { opacity: 0.9; transform: translate(-1.2%, 0); clip-path: inset(4% 0 84% 0); }
+  33% { opacity: 0.7; transform: translate(0.8%, 0); clip-path: inset(44% 0 42% 0); }
+}
+@keyframes jdx-mbgl-b {
+  0%, 40%, 100% { opacity: 0; transform: none; clip-path: none; }
+  6% { opacity: 0.9; transform: translate(2.4%, 0); clip-path: inset(60% 0 18% 0); }
+  11% { opacity: 0.9; transform: translate(-2%, -0.4%); clip-path: inset(8% 0 76% 0); }
+  16% { opacity: 0.9; transform: translate(1.6%, 0.3%); clip-path: inset(38% 0 40% 0); }
+  22% { opacity: 0.9; transform: translate(-2.6%, 0); clip-path: inset(20% 0 64% 0); }
+  29% { opacity: 0.8; transform: translate(1.2%, 0); clip-path: inset(82% 0 4% 0); }
+}
+@keyframes jdx-mbgl-scan {
+  0%, 40%, 100% { opacity: 0; }
+  4%, 14%, 24%, 32% { opacity: 1; }
+  9%, 19%, 28% { opacity: 0.35; }
+}
+@keyframes jdx-mbgl-text {
+  0%, 40%, 100% { text-shadow: none; }
+  5% { text-shadow: 4px 0 rgba(255, 42, 79, 0.85), -4px 0 rgba(0, 240, 255, 0.85); }
+  12% { text-shadow: -3px 0 rgba(255, 42, 79, 0.85), 3px 0 rgba(0, 240, 255, 0.85); }
+  20% { text-shadow: 2px 0 rgba(255, 42, 79, 0.7), -2px 0 rgba(0, 240, 255, 0.7); }
+  30% { text-shadow: 1px 0 rgba(255, 42, 79, 0.5), -1px 0 rgba(0, 240, 255, 0.5); }
 }
 
-/* Jalousie: die neue Folie öffnet sich durch waagerechte Lamellen (12 Streifen wachsen von oben auf).
-   Die Maske hängt an der Folie (nur so folgt sie der animierten Variable); ist der Übergang
-   vorbei, setzt das Skript „is-settled“ und die Maske fällt weg. */
-@property --jdx-blind { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
-.jdx-mb[data-anim="blinds"] .jdx-slide.is-active:not(.is-settled) {
-  animation-name: jdx-in-blinds;
-  -webkit-mask-image: linear-gradient(180deg, #000 var(--jdx-blind), transparent var(--jdx-blind));
-  mask-image: linear-gradient(180deg, #000 var(--jdx-blind), transparent var(--jdx-blind));
-  -webkit-mask-size: 100% 8.3334%;
-  mask-size: 100% 8.3334%;
-  -webkit-mask-repeat: repeat-y;
-  mask-repeat: repeat-y;
-}
-.jdx-mb[data-anim="blinds"] .jdx-slide.is-leaving { animation-name: jdx-hold; }
-@keyframes jdx-in-blinds { from { --jdx-blind: 0%; } to { --jdx-blind: 100%; } }
-
-/* Tiefe: neue Folie kommt aus der Unschärfe nach vorn, die alte weicht zurück */
-.jdx-mb[data-anim="depth"] .jdx-slide.is-active { animation-name: jdx-in-depth; }
-.jdx-mb[data-anim="depth"] .jdx-slide.is-leaving { animation-name: jdx-out-depth; }
-@keyframes jdx-in-depth { from { opacity: 0; transform: scale(1.08); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes jdx-out-depth { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: scale(0.9); filter: brightness(0.5); } }
+html.jdx-reduce-motion .jdx-mb[data-anim="glitch"] .jdx-slide.is-active :is(.jdx-slide-media, .jdx-slide-media::after, .jdx-slide-img::before, .jdx-slide-img::after, .jdx-slide-body) { animation: none !important; }
 
 /* Hochschieben */
 .jdx-mb[data-anim="rise"] .jdx-slide.is-active { animation-name: jdx-in-rise; }
@@ -3147,54 +2986,6 @@ html.jdx.jdx-fx-kintsugi #jdx-settings .jdx-panel { border: 1px solid rgba(255, 
 html.jdx.jdx-fx-kintsugi #jdx-settings nav button.is-active { background: #0c0d0e; color: #eadfbf; box-shadow: inset 0 0 0 1px rgba(var(--og-brass-rgb), 0.75); }
 html.jdx.jdx-fx-kintsugi.jdx-player .videoOsdBottom .buttons .btnPause { background: var(--og-gloss), #0d0e10 !important; color: #eadfbf !important; box-shadow: inset 0 0 0 1.5px var(--og-brass) !important; }
 html.jdx.jdx-fx-kintsugi.jdx-player .videoOsdBottom .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background: var(--og-brass) !important; }
-
-/* ======================================================================== Netflix
-   Schwarz #141414, Netflix-Rot, Textlinks statt Pillen, weiße „Abspielen“-Buttons,
-   schlichte fette Rubriken. Ohne Logos oder Grafiken von Netflix. */
-html.jdx.jdx-fx-netflix .sectionTitle { color: #e5e5e5; font-weight: 700; font-size: clamp(1.05rem, 1.35vw, 1.6rem); letter-spacing: 0; }
-html.jdx.jdx-fx-netflix .jdx-genre-section .sectionTitleTextButton:hover .sectionTitle { color: #fff; }
-html.jdx.jdx-fx-netflix.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-html.jdx.jdx-fx-netflix.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root {
-  padding: 5px 10px;
-  border-radius: 0;
-  color: #e5e5e5;
-  font-weight: 400;
-  font-size: 0.86rem;
-  background: transparent;
-}
-html.jdx.jdx-fx-netflix.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:first-child::after { font-size: 0.86rem; font-weight: inherit; }
-html.jdx.jdx-fx-netflix.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > .MuiButton-root:hover { background: transparent; color: #b3b3b3; }
-html.jdx.jdx-fx-netflix.jdx-navpills:not(.transparentDocument) .MuiAppBar-root .MuiToolbar-root:not(.MuiToolbar-root + .MuiToolbar-root) > .MuiStack-root > :is(.MuiButton-colorPrimary, .jdx-nav-active) {
-  background: transparent;
-  color: #fff !important;
-  font-weight: 700;
-}
-html.jdx.jdx-fx-netflix:not(.transparentDocument) .MuiAppBar-root.MuiAppBar-colorDefault { background: #141414 !important; border-bottom: 0; box-shadow: none !important; }
-html.jdx.jdx-fx-netflix:not(.transparentDocument) .MuiAppBar-root.MuiAppBar-colorTransparent { background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, rgba(0, 0, 0, 0)) !important; }
-html.jdx.jdx-fx-netflix .card .cardScalable,
-html.jdx.jdx-fx-netflix .card .cardImageContainer { border-radius: 4px !important; }
-html.jdx.jdx-fx-netflix .jdx-btn { border-radius: 4px; font-weight: 700; }
-html.jdx.jdx-fx-netflix .jdx-btn-primary,
-html.jdx.jdx-fx-netflix .mainAnimatedPage:not(#videoOsdPage) .button-submit { background: #fff !important; color: #000 !important; box-shadow: none !important; border-radius: 4px !important; }
-html.jdx.jdx-fx-netflix .jdx-btn-primary:hover { background: rgba(255, 255, 255, 0.75) !important; }
-html.jdx.jdx-fx-netflix .jdx-btn:not(.jdx-btn-primary):not(.jdx-btn-icon) { background: rgba(109, 109, 110, 0.7); color: #fff; border: 0; }
-html.jdx.jdx-fx-netflix .homeLibraryButton { background: #2f2f2f !important; border-radius: 4px !important; border: 0 !important; box-shadow: none !important; }
-html.jdx.jdx-fx-netflix .homeLibraryButton:hover { background: #3d3d3d !important; }
-html.jdx.jdx-fx-netflix .jdx-top-num { color: #141414; -webkit-text-stroke-color: #595959; }
-html.jdx.jdx-fx-netflix .jdx-top-item:hover .jdx-top-num { -webkit-text-stroke-color: #8c8c8c; }
-html.jdx.jdx-fx-netflix .jdx-ind-dot.is-active,
-html.jdx.jdx-fx-netflix .jdx-ind-bar i,
-html.jdx.jdx-fx-netflix .jdx-ind-line i { background: #e50914; }
-html.jdx.jdx-fx-netflix #jdx-settings nav button.is-active { background: #e50914; color: #fff; }
-html.jdx.jdx-fx-netflix.jdx-player .videoOsdBottom .buttons .btnPause { background: transparent !important; color: #fff !important; box-shadow: none !important; }
-html.jdx.jdx-fx-netflix.jdx-player .videoOsdBottom .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background: #e50914 !important; }
 
 /* ======================================================== Eingebettete Schriften
    Cinzel (Witcher, Überschriften), SIL Open Font License 1.1 –
